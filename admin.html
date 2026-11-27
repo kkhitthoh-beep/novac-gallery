@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVAC Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
+header{background:#173d78;color:white;padding:22px}
+header h2{margin:0}
+main{padding:20px;max-width:1000px;margin:auto}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+nav button{border:0;padding:12px 16px;border-radius:8px;background:#dce8fa;color:#173d78;font-weight:bold}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0000000c}
+h3{margin-top:0;color:#173d78}
+.value{font-size:25px;font-weight:bold}
+small{color:#667085}
+</style>
+</head>
+<body>
+<header>
+<h2>NOVAC ADMIN</h2>
+<p>Panel Pengelolaan Toko</p>
+</header>
+<main>
+<h3>Dashboard</h3>
+<nav>
+<button>Ringkasan</button>
+<button>Pesanan</button>
+<button>Produk</button>
+<button>Pelanggan</button>
+<button>Pengaturan</button>
+</nav>
+<div class="card">
+<h3>Total Penjualan</h3>
+<div class="value">Rp0</div>
+<small>Menunggu data transaksi</small>
+</div>
+<div class="card">
+<h3>Total Pesanan</h3>
+<div class="value">0</div>
+<small>Pesanan tersimpan</small>
+</div>
+<div class="card">
+<h3>Manajemen NOVAC</h3>
+<p>Dashboard admin berhasil dibuat.</p>
+<p>Selanjutnya kita hubungkan dengan Supabase.</p>
+</div>
+</main>
+</body>
+</html>
