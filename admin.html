@@ -59,7 +59,8 @@ Memuat produk...
   </div>
 </main>
 <script>
-const db = window.supabase.createClient(
+console.log("NOVAC CONFIG:", window.NOVAC_CONFIG);
+  const db = window.supabase.createClient(
   supabaseUrl,
   supabaseAnonKey
 );
