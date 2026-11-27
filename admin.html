@@ -51,6 +51,12 @@ small{color:#667085}
 Memuat produk...
 </div>
 </div>
+  <div class="card">
+  <h3>Daftar Pesanan</h3>
+  <div id="orderList">
+    Memuat pesanan...
+  </div>
+  </div>
 </main>
 <script>
 const db = window.supabase.createClient(
@@ -80,6 +86,34 @@ console.log("NOVAC Supabase connected");
 }
 
 loadProducts();
+  async function loadOrders() {
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  const orderList = document.getElementById("orderList");
+
+  if (error) {
+    orderList.textContent = "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    orderList.textContent = "Belum ada pesanan.";
+    return;
+  }
+
+  orderList.innerHTML = data.map(order => `
+    <div style="padding:12px;border-bottom:1px solid #ddd">
+      <strong>${order.order_code || order.id}</strong>
+      <p>Status: ${order.status || "-"}</p>
+      <p>Total: Rp${Number(order.total || 0).toLocaleString("id-ID")}</p>
+    </div>
+  `).join("");
+}
+
+loadOrders();
 </script>
 </body>
 </html>
