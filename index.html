@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>NOVAC GALLERY | Online Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-name">NOVAC</span>
+      <span class="brand-sub">GALLERY · JEPARA</span>
+    </a>
+    <button class="cart-button" id="open-cart" type="button" aria-label="Buka keranjang">
+      Keranjang <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">CURATED FINDS · ONLINE STORE</p>
+      <h1>Temukan pilihan<br><em>favoritmu.</em></h1>
+      <p class="hero-copy">Belanja mudah, pilih produk dan warna, lalu pesan langsung melalui WhatsApp.</p>
+    </section>
+
+    <section class="catalog-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NOVAC COLLECTION</p>
+          <h2>Katalog Produk</h2>
+        </div>
+        <button class="text-button" id="reload-products" type="button">Muat ulang</button>
+      </div>
+      <p id="status" class="status" role="status">Memuat produk...</p>
+      <div id="product-list" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>NOVAC GALLERY</strong>
+    <span>Jepara · Pesan langsung melalui WhatsApp</span>
+  </footer>
+
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-heading">
+      <div><p class="eyebrow">YOUR ORDER</p><h2>Keranjang</h2></div>
+      <button id="close-cart" class="close-button" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"><p class="muted">Keranjang masih kosong.</p></div>
+    <div class="cart-summary">
+      <div class="total-line"><span>Total</span><strong id="cart-total">Rp0</strong></div>
+      <label for="customer-name">Nama pemesan</label>
+      <input id="customer-name" type="text" placeholder="Nama Anda">
+      <label for="customer-note">Catatan (opsional)</label>
+      <textarea id="customer-note" rows="2" placeholder="Catatan pesanan"></textarea>
+      <button id="checkout" class="primary-button" type="button">Pesan via WhatsApp</button>
+      <p class="tiny-note">Pesanan akan diteruskan ke WhatsApp untuk konfirmasi.</p>
+    </div>
+  </aside>
+</body>
+</html>
