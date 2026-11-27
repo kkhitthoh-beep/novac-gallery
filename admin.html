@@ -46,9 +46,10 @@ small{color:#667085}
 <small>Pesanan tersimpan</small>
 </div>
 <div class="card">
-<h3>Manajemen NOVAC</h3>
-<p>Dashboard admin berhasil dibuat.</p>
-<p>Selanjutnya kita hubungkan dengan Supabase.</p>
+<h3>Produk NOVAC</h3>
+<div id="productList">
+Memuat produk...
+</div>
 </div>
 </main>
 <script>
@@ -58,6 +59,27 @@ const db = window.supabase.createClient(
 );
 
 console.log("NOVAC Supabase connected");
+  async function loadProducts() {
+  const { data, error } = await db
+    .from("products")
+    .select("*");
+
+  const productList = document.getElementById("productList");
+
+  if (error) {
+    productList.textContent = "Gagal memuat produk: " + error.message;
+    return;
+  }
+
+  productList.innerHTML = data.map(product => `
+    <div style="padding:12px;border-bottom:1px solid #ddd">
+      <strong>${product.name}</strong>
+      <p>Harga: Rp${Number(product.price || 0).toLocaleString("id-ID")}</p>
+    </div>
+  `).join("");
+}
+
+loadProducts();
 </script>
 </body>
 </html>
