@@ -51,5 +51,13 @@ small{color:#667085}
 <p>Selanjutnya kita hubungkan dengan Supabase.</p>
 </div>
 </main>
+<script>
+const db = window.supabase.createClient(
+  supabaseUrl,
+  supabaseAnonKey
+);
+
+console.log("NOVAC Supabase connected");
+</script>
 </body>
 </html>
