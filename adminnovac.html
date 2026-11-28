@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVAC Admin Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #17243a;
+}
+
+header {
+  background: #173d78;
+  color: white;
+  padding: 22px;
+}
+
+header h2 {
+  margin: 0;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #dce8f8;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #52647c;
+}
+
+.value {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.menu {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.menu button {
+  padding: 17px;
+  background: white;
+  border: 0;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 16px;
+  color: #173d78;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>NOVAC ADMIN</h2>
+  <p>Panel Pengelolaan Toko</p>
+</header>
+
+<div class="container">
+
+  <h2>Ringkasan Dashboard</h2>
+
+  <div class="stats">
+
+    <div class="card">
+      <h3>Total Produk</h3>
+      <div class="value" id="totalProducts">0</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Pesanan</h3>
+      <div class="value" id="totalOrders">0</div>
+    </div>
+
+    <div class="card">
+      <h3>Pendapatan</h3>
+      <div class="value" id="totalRevenue">Rp 0</div>
+    </div>
+
+    <div class="card">
+      <h3>Status Admin</h3>
+      <div class="value">Aktif</div>
+    </div>
+
+  </div>
+
+  <h2>Menu Pengelolaan</h2>
+
+  <div class="menu">
+    <button type="button">📦 Manajemen Produk</button>
+    <button type="button">🛒 Daftar Pesanan</button>
+    <button type="button">👥 Pengelolaan Admin</button>
+    <button type="button">⚙️ Pengaturan</button>
+  </div>
+
+</div>
+
+</body>
+</html>
