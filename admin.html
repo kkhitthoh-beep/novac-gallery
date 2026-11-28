@@ -4,114 +4,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVAC Admin</title>
+<title>NOVAC | Admin Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#f3f6fb;
+ background:#f4f6fb;
  color:#17243a;
 }
-header{
- background:#173d78;
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;
+ background:#142d50;
  color:white;
- padding:22px;
+ padding:25px 17px;
+ flex-shrink:0;
 }
-header h2{margin:0}
-header p{color:#dce8f8}
-.container{
- max-width:1100px;
- margin:auto;
- padding:20px;
+.brand{
+ font-size:24px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin:8px 10px 5px;
 }
+.subtitle{
+ color:#9db1ce;
+ font-size:12px;
+ margin:0 10px 35px;
+}
+.menu-label{
+ font-size:11px;
+ color:#8fa6c5;
+ margin:22px 10px 10px;
+}
+.nav{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:5px 0;
+ border:0;
+ border-radius:9px;
+ background:transparent;
+ color:#d7e3f3;
+ text-align:left;
+ font-size:14px;
+ cursor:pointer;
+}
+.nav.active,.nav:hover{
+ background:#244b7d;
+ color:white;
+}
+.main{flex:1;min-width:0}
+.topbar{
+ background:white;
+ padding:19px 28px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #e8edf4;
+}
+.topbar h3{margin:0;font-size:18px}
+.profile{
+ background:#e7effb;
+ color:#173d78;
+ border-radius:30px;
+ padding:10px 15px;
+ font-size:13px;
+}
+.content{padding:28px}
+.welcome{margin-bottom:25px}
+.welcome h2{margin:0 0 8px}
+.welcome p{color:#77869b;margin:0;font-size:14px}
 .stats{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px;
 }
 .card{
  background:white;
- padding:20px;
- border-radius:12px;
- box-shadow:0 2px 8px #0001;
+ padding:21px;
+ border-radius:13px;
+ border:1px solid #e9edf4;
+ box-shadow:0 3px 12px #17243a08;
 }
-.card h3{
- margin-top:0;
- color:#52647c;
- font-size:14px;
-}
-.value{
+.card-label{color:#77869b;font-size:13px}
+.card-value{
  font-size:25px;
  font-weight:bold;
-}
-.menu{
- display:grid;
- gap:12px;
- margin-top:20px;
-}
-.menu button{
- padding:18px;
- background:white;
- border:0;
- border-radius:10px;
- text-align:left;
- font-size:16px;
+ margin-top:13px;
  color:#173d78;
 }
-@media(min-width:700px){
- .stats{grid-template-columns:repeat(4,1fr)}
- .menu{grid-template-columns:repeat(2,1fr)}
+.card-icon{
+ font-size:21px;
+ margin-bottom:13px;
+}
+.section{
+ background:white;
+ margin-top:25px;
+ padding:22px;
+ border-radius:13px;
+ border:1px solid #e9edf4;
+}
+.section h3{margin:0 0 18px}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+th,td{
+ padding:14px 10px;
+ border-bottom:1px solid #edf0f5;
+ text-align:left;
+}
+th{color:#77869b}
+.empty{
+ text-align:center;
+ color:#8996a8;
+ padding:25px;
+}
+.status{
+ background:#e8f7ee;
+ color:#21834c;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+}
+.page{display:none}
+.page.active{display:block}
+@media(max-width:850px){
+ .sidebar{width:190px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:17px}
+ .brand{font-size:21px}
+ .subtitle{margin-bottom:15px}
+ .menu-label{margin-top:12px}
+ .nav{
+  display:inline-block;
+  width:auto;
+  padding:10px;
+  font-size:12px;
+ }
+ .topbar{padding:16px}
+ .content{padding:17px}
+ .stats{gap:10px}
+ .card{padding:15px}
+ .card-value{font-size:20px}
+ .section{padding:15px;overflow-x:auto}
+ table{min-width:480px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
-<header>
-<h2>NOVAC ADMIN</h2>
-<p>Panel Pengelolaan Toko</p>
-</header>
+<aside class="sidebar">
+ <div class="brand">NOVAC.</div>
+ <div class="subtitle">ADMINISTRATION PANEL</div>
 
-<div class="container">
+ <div class="menu-label">MENU UTAMA</div>
+ <button class="nav active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+ <button class="nav" onclick="showPage('products',this)">▣ Produk</button>
+ <button class="nav" onclick="showPage('orders',this)">🛒 Pesanan</button>
 
-<h2>Ringkasan Dashboard</h2>
+ <div class="menu-label">PENGATURAN</div>
+ <button class="nav" onclick="showPage('settings',this)">⚙ Pengaturan</button>
+</aside>
 
-<div class="stats">
+<div class="main">
 
-<div class="card">
-<h3>Total Produk</h3>
-<div class="value" id="totalProducts">0</div>
+ <div class="topbar">
+  <h3>Admin Panel</h3>
+  <div class="profile">● Administrator</div>
+ </div>
+
+ <div class="content">
+
+  <div id="dashboard" class="page active">
+   <div class="welcome">
+    <h2>Dashboard Overview</h2>
+    <p>Selamat datang di pusat pengelolaan NOVAC.</p>
+   </div>
+
+   <div class="stats">
+    <div class="card">
+     <div class="card-icon">📦</div>
+     <div class="card-label">Total Produk</div>
+     <div class="card-value" id="totalProducts">—</div>
+    </div>
+
+    <div class="card">
+     <div class="card-icon">🛍️</div>
+     <div class="card-label">Total Pesanan</div>
+     <div class="card-value" id="totalOrders">—</div>
+    </div>
+
+    <div class="card">
+     <div class="card-icon">💰</div>
+     <div class="card-label">Pendapatan</div>
+     <div class="card-value" id="totalRevenue">—</div>
+    </div>
+
+    <div class="card">
+     <div class="card-icon">👤</div>
+     <div class="card-label">Status Admin</div>
+     <div class="card-value" style="font-size:18px">Admin</div>
+    </div>
+   </div>
+
+   <div class="section">
+    <h3>Pesanan Terbaru</h3>
+    <table>
+     <thead>
+      <tr>
+       <th>Kode Pesanan</th>
+       <th>Status</th>
+       <th>Total</th>
+      </tr>
+     </thead>
+     <tbody id="recentOrders">
+      <tr><td colspan="3" class="empty">
+       Data pesanan akan ditampilkan di sini
+      </td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+
+  <div id="products" class="page">
+   <div class="welcome">
+    <h2>Manajemen Produk</h2>
+    <p>Kelola katalog produk NOVAC.</p>
+   </div>
+   <div class="section">
+    <h3>Daftar Produk</h3>
+    <div id="productList">Memuat produk...</div>
+   </div>
+  </div>
+
+  <div id="orders" class="page">
+   <div class="welcome">
+    <h2>Manajemen Pesanan</h2>
+    <p>Pantau seluruh pesanan pelanggan.</p>
+   </div>
+   <div class="section">
+    <h3>Daftar Pesanan</h3>
+    <div id="orderList">Memuat pesanan...</div>
+   </div>
+  </div>
+
+  <div id="settings" class="page">
+   <div class="welcome">
+    <h2>Pengaturan</h2>
+    <p>Pengaturan panel administrasi NOVAC.</p>
+   </div>
+   <div class="section">
+    <h3>Informasi Sistem</h3>
+    <p>Panel NOVAC Admin</p>
+   </div>
+  </div>
+
+ </div>
+</div>
 </div>
 
-<div class="card">
-<h3>Total Pesanan</h3>
-<div class="value" id="totalOrders">0</div>
-</div>
+<script>
+function showPage(page,button){
+ document.querySelectorAll('.page').forEach(el=>{
+  el.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
 
-<div class="card">
-<h3>Pendapatan</h3>
-<div class="value" id="totalRevenue">Rp 0</div>
-</div>
-
-<div class="card">
-<h3>Status Admin</h3>
-<div class="value">Aktif</div>
-</div>
-
-</div>
-
-<h2>Menu Pengelolaan</h2>
-
-<div class="menu">
-<button type="button">📦 Manajemen Produk</button>
-<button type="button">🛒 Daftar Pesanan</button>
-<button type="button">👥 Pengelolaan Admin</button>
-<button type="button">⚙️ Pengaturan</button>
-</div>
-
-</div>
+ document.querySelectorAll('.nav').forEach(el=>{
+  el.classList.remove('active');
+ });
+ button.classList.add('active');
+}
+</script>
 
 </body>
 </html>
