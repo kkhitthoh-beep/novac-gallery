@@ -294,7 +294,21 @@ async function mulaiAdmin() {
     loginBox.style.display = "block";
   }
 }
+let sedangPemulihanPassword = false;
 
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    sedangPemulihanPassword = true;
+
+    document.getElementById("adminLogin").style.display = "none";
+
+    document.querySelectorAll("header, nav, main").forEach(el => {
+      el.style.display = "none";
+    });
+
+    document.getElementById("newPasswordBox").style.display = "block";
+  }
+});
 mulaiAdmin();
 </script>
 </body>
