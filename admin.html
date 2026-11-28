@@ -95,7 +95,28 @@ const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
 );
-async function cekLoginAdmin() {document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+async function cekLoginAdmin() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    return false;
+  }
+
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("role")
+    .eq("id", data.session.user.id)
+    .single();
+
+  if (profileError || profile.role !== "admin") {
+    await db.auth.signOut();
+    return false;
+  }
+
+  return true;
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const email = document.getElementById("adminEmail").value;
@@ -104,7 +125,7 @@ async function cekLoginAdmin() {document.getElementById("adminLoginForm").addEve
 
   message.textContent = "Sedang masuk...";
 
-  const { data, error } = await db.auth.signInWithPassword({
+  const { error } = await db.auth.signInWithPassword({
     email,
     password
   });
@@ -114,19 +135,8 @@ async function cekLoginAdmin() {document.getElementById("adminLoginForm").addEve
     return;
   }
 
-  message.textContent = "Login berhasil!";
   location.reload();
 });
-  const { data, error } = await db.auth.getSession();
-
-  if (error || !data.session) {
-    alert("Silakan login sebagai admin.");
-    return false;
-  }
-
-  return true;
-}
-console.log("NOVAC Supabase connected");
   async function loadProducts() {
   const { data, error } = await db
     .from("products")
@@ -147,7 +157,6 @@ console.log("NOVAC Supabase connected");
   `).join("");
 }
 
-loadProducts();
   async function loadOrders() {
   const { data, error } = await db
     .from("orders")
@@ -173,31 +182,48 @@ loadProducts();
       <p>Total: Rp${Number(order.total || 0).toLocaleString("id-ID")}</p>
     </div>
   `).join("");
+  }
+  
+async function mulaiAdmin() {
+  const loginBox = document.getElementById("adminLogin");
+  const dashboard = document.querySelectorAll("header, nav, main");
+
+  dashboard.forEach(el => {
+    el.style.display = "none";
+  });
+
+  const bolehMasuk = await cekLoginAdmin();
+
+  if (bolehMasuk) {
+    loginBox.style.display = "none";
+
+    dashboard.forEach(el => {
+      el.style.display = "";
+    });
+
+    loadProducts();
+    loadOrders();
+
+    document.querySelectorAll("[data-menu]").forEach(button => {
+      button.addEventListener("click", () => {
+        const menu = button.dataset.menu;
+
+        if (menu === "products") loadProducts();
+        if (menu === "orders") loadOrders();
+
+        if (menu === "summary") {
+          loadProducts();
+          loadOrders();
+        }
+      });
+    });
+
+  } else {
+    loginBox.style.display = "block";
+  }
 }
 
-loadOrders();
-  
-document.querySelectorAll("[data-menu]").forEach(button => {
-  button.addEventListener("click", () => {
-    const menu = button.dataset.menu;
-
-    console.log("NOVAC MENU:", menu);
-
-    if (menu === "products") {
-      loadProducts();
-    }
-
-    if (menu === "orders") {
-      loadOrders();
-    }
-
-    if (menu === "summary") {
-      loadProducts();
-      loadOrders();
-    }
-  });
-});
-
+mulaiAdmin();
 </script>
 </body>
 </html>
