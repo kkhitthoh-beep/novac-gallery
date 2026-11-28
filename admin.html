@@ -117,6 +117,28 @@ loadProducts();
 }
 
 loadOrders();
+  
+document.querySelectorAll("[data-menu]").forEach(button => {
+  button.addEventListener("click", () => {
+    const menu = button.dataset.menu;
+
+    console.log("NOVAC MENU:", menu);
+
+    if (menu === "products") {
+      loadProducts();
+    }
+
+    if (menu === "orders") {
+      loadOrders();
+    }
+
+    if (menu === "summary") {
+      loadProducts();
+      loadOrders();
+    }
+  });
+});
+
 </script>
 </body>
 </html>
