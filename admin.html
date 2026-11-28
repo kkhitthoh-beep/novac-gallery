@@ -68,7 +68,16 @@ const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
 );
+async function cekLoginAdmin() {
+  const { data, error } = await db.auth.getSession();
 
+  if (error || !data.session) {
+    alert("Silakan login sebagai admin.");
+    return false;
+  }
+
+  return true;
+}
 console.log("NOVAC Supabase connected");
   async function loadProducts() {
   const { data, error } = await db
