@@ -261,6 +261,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", async (e) =
   }
   
 async function mulaiAdmin() {
+  if (sedangPemulihanPassword) return;
   const loginBox = document.getElementById("adminLogin");
   const dashboard = document.querySelectorAll("header, nav, main");
 
