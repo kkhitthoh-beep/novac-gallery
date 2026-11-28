@@ -22,6 +22,33 @@ small{color:#667085}
 <script src="config.js"></script>
 </head>
 <body>
+  <div id="adminLogin" style="max-width:400px;margin:40px auto;padding:25px;background:white;border-radius:12px;">
+  <h2>Login Admin NOVAC</h2>
+
+  <form id="adminLoginForm">
+    <input
+      type="email"
+      id="adminEmail"
+      placeholder="Email admin"
+      required
+      style="width:100%;padding:12px;margin:8px 0;"
+    >
+
+    <input
+      type="password"
+      id="adminPassword"
+      placeholder="Password"
+      required
+      style="width:100%;padding:12px;margin:8px 0;"
+    >
+
+    <button type="submit" style="width:100%;padding:12px;">
+      Masuk
+    </button>
+  </form>
+
+  <p id="loginMessage"></p>
+  </div>
 <header>
 <h2>NOVAC ADMIN</h2>
 <p>Panel Pengelolaan Toko</p>
