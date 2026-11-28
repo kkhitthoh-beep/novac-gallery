@@ -46,14 +46,33 @@ small{color:#667085}
       Masuk
     </button>
   </form>
+    <button type="button" id="forgotPassword">
+  Lupa Password?
+    </button>
 
-  <p id="loginMessage"></p>
-  </div>
+<p id="loginMessage"></p>
+
+<div id="newPasswordBox" style="display:none;margin-top:20px;">
+  <h3>Buat Password Baru</h3>
+  <input
+    type="password"
+    id="newPassword"
+    placeholder="Password baru"
+    minlength="8"
+  >
+  <button type="button" id="saveNewPassword">
+    Simpan Password Baru
+  </button>
+  <p id="newPasswordMessage"></p>
+</div>
+
+</div>
+
 <header>
-<h2>NOVAC ADMIN</h2>
-<p>Panel Pengelolaan Toko</p>
+  <h2>NOVAC ADMIN</h2>
+  <p>Panel Pengelolaan Toko</p>
 </header>
-<main>
+
 <h3>Dashboard</h3>
 
 <nav>
@@ -64,29 +83,34 @@ small{color:#667085}
   <button type="button" data-menu="settings">Pengaturan</button>
 </nav>
 
-<div class="card">
-<h3>Total Penjualan</h3>
-<div class="value">Rp0</div>
-<small>Menunggu data transaksi</small>
-</div>
-<div class="card">
-<h3>Total Pesanan</h3>
-<div class="value">0</div>
-<small>Pesanan tersimpan</small>
-</div>
-<div class="card">
-<h3>Produk NOVAC</h3>
-<div id="productList">
-Memuat produk...
-</div>
-</div>
+<main>
   <div class="card">
-  <h3>Daftar Pesanan</h3>
-  <div id="orderList">
-    Memuat pesanan...
+    <h3>Total Penjualan</h3>
+    <div class="value">Rp0</div>
+    <small>Menunggu data transaksi</small>
   </div>
+
+  <div class="card">
+    <h3>Total Pesanan</h3>
+    <div class="value">0</div>
+    <small>Pesanan tersimpan</small>
+  </div>
+
+  <div class="card">
+    <h3>Produk NOVAC</h3>
+    <div id="productList">
+      Memuat produk...
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Daftar Pesanan</h3>
+    <div id="orderList">
+      Memuat pesanan...
+    </div>
   </div>
 </main>
+
 <script>
 console.log("NOVAC CONFIG:", window.NOVAC_CONFIG);
   const config = window.NOVAC_CONFIG;
@@ -136,6 +160,27 @@ document.getElementById("adminLoginForm").addEventListener("submit", async (e) =
   }
 
   location.reload();
+});
+  document.getElementById("forgotPassword").addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value.trim();
+  const message = document.getElementById("loginMessage");
+
+  if (!email) {
+    message.textContent = "Masukkan email admin terlebih dahulu.";
+    return;
+  }
+
+  message.textContent = "Mengirim permintaan pemulihan...";
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+
+  if (error) {
+    message.textContent = "Gagal: " + error.message;
+  } else {
+    message.textContent = "Jika email terdaftar, tautan pemulihan akan dikirim. Periksa Inbox dan Spam.";
+  }
 });
   async function loadProducts() {
   const { data, error } = await db
