@@ -4,313 +4,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVAC Admin Dashboard</title>
+<title>NOVAC Admin</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
-header{background:#173d78;color:white;padding:22px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fb;
+ color:#17243a;
+}
+header{
+ background:#173d78;
+ color:white;
+ padding:22px;
+}
 header h2{margin:0}
-main{padding:20px;max-width:1000px;margin:auto}
-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-nav button{border:0;padding:12px 16px;border-radius:8px;background:#dce8fa;color:#173d78;font-weight:bold}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0000000c}
-h3{margin-top:0;color:#173d78}
-.value{font-size:25px;font-weight:bold}
-small{color:#667085}
+header p{color:#dce8f8}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 2px 8px #0001;
+}
+.card h3{
+ margin-top:0;
+ color:#52647c;
+ font-size:14px;
+}
+.value{
+ font-size:25px;
+ font-weight:bold;
+}
+.menu{
+ display:grid;
+ gap:12px;
+ margin-top:20px;
+}
+.menu button{
+ padding:18px;
+ background:white;
+ border:0;
+ border-radius:10px;
+ text-align:left;
+ font-size:16px;
+ color:#173d78;
+}
+@media(min-width:700px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .menu{grid-template-columns:repeat(2,1fr)}
+}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
 </head>
+
 <body>
-  <div id="adminLogin" style="max-width:400px;margin:40px auto;padding:25px;background:white;border-radius:12px;">
-  <h2>Login Admin NOVAC</h2>
 
-  <form id="adminLoginForm">
-    <input
-      type="email"
-      id="adminEmail"
-      placeholder="Email admin"
-      required
-      style="width:100%;padding:12px;margin:8px 0;"
-    >
-
-    <input
-      type="password"
-      id="adminPassword"
-      placeholder="Password"
-      required
-      style="width:100%;padding:12px;margin:8px 0;"
-    >
-
-    <button type="submit" style="width:100%;padding:12px;">
-      Masuk
-    </button>
-  </form>
-    <button type="button" id="forgotPassword">
-  Lupa Password?
-    </button>
-
-<p id="loginMessage"></p>
-
-
-<div id="adminLogin" style="max-width:400px;margin:40px auto;padding:25px;background:white;border-radius:12px;">
-  <h2>Login Admin NOVAC</h2>
-
-  <form id="adminLoginForm">
-    <input
-      type="email"
-      id="adminEmail"
-      placeholder="Email admin"
-      required
-      style="width:100%;padding:12px;margin:8px 0;"
-    >
-
-    <input
-      type="password"
-      id="adminPassword"
-      placeholder="Password"
-      required
-      style="width:100%;padding:12px;margin:8px 0;"
-    >
-
-    <button type="submit" style="width:100%;padding:12px;">
-      Masuk
-    </button>
-  </form>
-
-  <button type="button" id="forgotPassword">
-    Lupa Password?
-  </button>
-
-  <p id="loginMessage"></p>
-</div>
-
-<div id="newPasswordBox" style="display:none;max-width:400px;margin:40px auto;padding:25px;background:white;border-radius:12px;">
-  <h3>Buat Password Baru</h3>
-
-  <input
-    type="password"
-    id="newPassword"
-    placeholder="Password baru"
-    minlength="8"
-  >
-
-  <button type="button" id="saveNewPassword">
-    Simpan Password Baru
-  </button>
-
-  <p id="newPasswordMessage"></p>
-</div>
 <header>
-  <h2>NOVAC ADMIN</h2>
-  <p>Panel Pengelolaan Toko</p>
+<h2>NOVAC ADMIN</h2>
+<p>Panel Pengelolaan Toko</p>
 </header>
-<h3>Dashboard</h3>
 
-<nav>
-  <button type="button" data-menu="summary">Ringkasan</button>
-  <button type="button" data-menu="orders">Pesanan</button>
-  <button type="button" data-menu="products">Produk</button>
-  <button type="button" data-menu="customers">Pelanggan</button>
-  <button type="button" data-menu="settings">Pengaturan</button>
-</nav>
+<div class="container">
 
-<main>
-  <div class="card">
-    <h3>Total Penjualan</h3>
-    <div class="value">Rp0</div>
-    <small>Menunggu data transaksi</small>
-  </div>
+<h2>Ringkasan Dashboard</h2>
 
-  <div class="card">
-    <h3>Total Pesanan</h3>
-    <div class="value">0</div>
-    <small>Pesanan tersimpan</small>
-  </div>
+<div class="stats">
 
-  <div class="card">
-    <h3>Produk NOVAC</h3>
-    <div id="productList">
-      Memuat produk...
-    </div>
-  </div>
+<div class="card">
+<h3>Total Produk</h3>
+<div class="value" id="totalProducts">0</div>
+</div>
 
-  <div class="card">
-    <h3>Daftar Pesanan</h3>
-    <div id="orderList">
-      Memuat pesanan...
-    </div>
-  </div>
-</main>
-<script>
-console.log("NOVAC CONFIG:", window.NOVAC_CONFIG);
-  const config = window.NOVAC_CONFIG;
+<div class="card">
+<h3>Total Pesanan</h3>
+<div class="value" id="totalOrders">0</div>
+</div>
 
-const db = window.supabase.createClient(
-  config.supabaseUrl,
-  config.supabaseAnonKey
-);
-async function cekLoginAdmin() {
-  const { data, error } = await db.auth.getSession();
+<div class="card">
+<h3>Pendapatan</h3>
+<div class="value" id="totalRevenue">Rp 0</div>
+</div>
 
-  if (error || !data.session) {
-    return false;
-  }
+<div class="card">
+<h3>Status Admin</h3>
+<div class="value">Aktif</div>
+</div>
 
-  const { data: profile, error: profileError } = await db
-    .from("profiles")
-    .select("role")
-    .eq("id", data.session.user.id)
-    .single();
+</div>
 
-  if (profileError || profile.role !== "admin") {
-    await db.auth.signOut();
-    return false;
-  }
+<h2>Menu Pengelolaan</h2>
 
-  return true;
-}
+<div class="menu">
+<button type="button">📦 Manajemen Produk</button>
+<button type="button">🛒 Daftar Pesanan</button>
+<button type="button">👥 Pengelolaan Admin</button>
+<button type="button">⚙️ Pengaturan</button>
+</div>
 
-document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
+</div>
 
-  const email = document.getElementById("adminEmail").value;
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("loginMessage");
-
-  message.textContent = "Sedang masuk...";
-
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "Login gagal: " + error.message;
-    return;
-  }
-
-  location.reload();
-});
-  document.getElementById("forgotPassword").addEventListener("click", async () => {
-  const email = document.getElementById("adminEmail").value.trim();
-  const message = document.getElementById("loginMessage");
-
-  if (!email) {
-    message.textContent = "Masukkan email admin terlebih dahulu.";
-    return;
-  }
-
-  message.textContent = "Mengirim permintaan pemulihan...";
-
-  const { error } = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
-  });
-
-  if (error) {
-    message.textContent = "Gagal: " + error.message;
-  } else {
-    message.textContent = "Jika email terdaftar, tautan pemulihan akan dikirim. Periksa Inbox dan Spam.";
-  }
-});
-  async function loadProducts() {
-  const { data, error } = await db
-    .from("products")
-    .select("*");
-
-  const productList = document.getElementById("productList");
-
-  if (error) {
-    productList.textContent = "Gagal memuat produk: " + error.message;
-    return;
-  }
-
-  productList.innerHTML = data.map(product => `
-    <div style="padding:12px;border-bottom:1px solid #ddd">
-      <strong>${product.name}</strong>
-      <p>Harga: Rp${Number(product.price || 0).toLocaleString("id-ID")}</p>
-    </div>
-  `).join("");
-}
-
-  async function loadOrders() {
-  const { data, error } = await db
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  const orderList = document.getElementById("orderList");
-
-  if (error) {
-    orderList.textContent = "Gagal memuat pesanan: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    orderList.textContent = "Belum ada pesanan.";
-    return;
-  }
-
-  orderList.innerHTML = data.map(order => `
-    <div style="padding:12px;border-bottom:1px solid #ddd">
-      <strong>${order.order_code || order.id}</strong>
-      <p>Status: ${order.status || "-"}</p>
-      <p>Total: Rp${Number(order.total || 0).toLocaleString("id-ID")}</p>
-    </div>
-  `).join("");
-  }
-  
-async function mulaiAdmin() {
-  if (sedangPemulihanPassword) return;
-  const loginBox = document.getElementById("adminLogin");
-  const dashboard = document.querySelectorAll("header, nav, main");
-
-  const bolehMasuk = await cekLoginAdmin();
-
-  if (bolehMasuk) {
-    loginBox.style.display = "none";
-
-    dashboard.forEach(el => {
-      el.style.display = "";
-    });
-
-    loadProducts();
-    loadOrders();
-
-    document.querySelectorAll("[data-menu]").forEach(button => {
-      button.addEventListener("click", () => {
-        const menu = button.dataset.menu;
-
-        if (menu === "products") loadProducts();
-        if (menu === "orders") loadOrders();
-
-        if (menu === "summary") {
-          loadProducts();
-          loadOrders();
-        }
-      });
-    });
-
-  } else {
-    loginBox.style.display = "block";
-  }
-}
-let sedangPemulihanPassword = false;
-
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    sedangPemulihanPassword = true;
-
-    document.getElementById("adminLogin").style.display = "none";
-
-    document.querySelectorAll("header, nav, main").forEach(el => {
-      el.style.display = "none";
-    });
-
-    document.getElementById("newPasswordBox").style.display = "block";
-  }
-});
-mulaiAdmin();
-</script>
 </body>
 </html>
