@@ -95,7 +95,28 @@ const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
 );
-async function cekLoginAdmin() {
+async function cekLoginAdmin() {document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Sedang masuk...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login gagal: " + error.message;
+    return;
+  }
+
+  message.textContent = "Login berhasil!";
+  location.reload();
+});
   const { data, error } = await db.auth.getSession();
 
   if (error || !data.session) {
