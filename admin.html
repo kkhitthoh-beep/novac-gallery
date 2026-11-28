@@ -110,7 +110,6 @@ small{color:#667085}
     </div>
   </div>
 </main>
-
 <script>
 console.log("NOVAC CONFIG:", window.NOVAC_CONFIG);
   const config = window.NOVAC_CONFIG;
@@ -232,10 +231,6 @@ document.getElementById("adminLoginForm").addEventListener("submit", async (e) =
 async function mulaiAdmin() {
   const loginBox = document.getElementById("adminLogin");
   const dashboard = document.querySelectorAll("header, nav, main");
-
-  dashboard.forEach(el => {
-    el.style.display = "none";
-  });
 
   const bolehMasuk = await cekLoginAdmin();
 
