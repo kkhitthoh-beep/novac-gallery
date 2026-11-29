@@ -156,6 +156,54 @@ th{color:#77869b}
  .section{padding:15px;overflow-x:auto}
  table{min-width:480px}
 }
+ /* RESPONSIVE UNTUK HP */
+@media (max-width: 768px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
+  }
+
+  .main, main {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  .page {
+    width: 100%;
+    min-width: 0;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
