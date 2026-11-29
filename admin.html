@@ -310,6 +310,37 @@ const db = window.supabase.createClient(
     </div>
   `).join("");
  }
+ async function loadOrders() {
+  const list = document.getElementById("orderList");
+
+  if (!list) return;
+
+  list.innerHTML = "Memuat pesanan...";
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.innerHTML = "Gagal memuat pesanan: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "Belum ada pesanan.";
+    return;
+  }
+
+  list.innerHTML = data.map(order => `
+    <div class="card">
+      <b>${order.customer_name || order.name || "Pelanggan"}</b>
+      <p>Total: Rp${Number(order.total || order.total_amount || 0).toLocaleString("id-ID")}</p>
+      <p>Status: ${order.status || "Menunggu"}</p>
+      <p>Tanggal: ${order.created_at || "-"}</p>
+    </div>
+  `).join("");
+ }
 function showPage(page,button){
  document.querySelectorAll('.page').forEach(el=>{
   el.classList.remove('active');
@@ -322,6 +353,7 @@ function showPage(page,button){
  button.classList.add('active');
 }
  loadProducts();
+ loadOrders();
 </script>
 
 </body>
