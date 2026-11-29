@@ -162,7 +162,27 @@ th{color:#77869b}
 </head>
 
 <body>
-<div class="layout">
+ <div id="adminLogin" style="max-width:400px;margin:50px auto;padding:25px;background:white;border-radius:12px;">
+
+  <h2>LOGIN NOVAC ADMIN</h2>
+
+  <input id="adminEmail" type="email"
+    placeholder="Email admin"
+    style="width:100%;padding:12px;margin:10px 0;">
+
+  <input id="adminPassword" type="password"
+    placeholder="Password"
+    style="width:100%;padding:12px;margin:10px 0;">
+
+  <button id="loginBtn">MASUK</button>
+
+  <p>
+    <a href="#" id="forgotPasswordBtn">Lupa Password?</a>
+  </p>
+
+  <p id="loginMessage"></p>
+ </div>
+<div class="layout" id="adminDashboard" style="display:none;">
 
 <aside class="sidebar">
  <div class="brand">NOVAC.</div>
@@ -281,6 +301,41 @@ const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
 );
+ async function tampilkanDashboard() {
+  const { data, error } = await db.rpc("is_novac_admin");
+
+  if (error || data !== true) {
+    await db.auth.signOut();
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+    return;
+  }
+
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "flex";
+
+  loadProducts();
+  loadOrders();
+ }
+ document.getElementById("loginBtn").addEventListener("click", async function () {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const pesan = document.getElementById("loginMessage");
+
+  pesan.textContent = "Memeriksa akun...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    pesan.textContent = "Login gagal: " + error.message;
+    return;
+  }
+
+  await tampilkanDashboard();
+});
  db.auth.getSession().then(({ data, error }) => {
   alert(error ? error.message : data.session ? "SESI LOGIN ADA" : "BELUM LOGIN");
 });
@@ -355,8 +410,36 @@ function showPage(page,button){
  });
  button.classList.add('active');
 }
- loadProducts();
- loadOrders();
+ document.getElementById("forgotPasswordBtn").addEventListener("click", async function (e) {
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const pesan = document.getElementById("loginMessage");
+
+  if (!email) {
+    pesan.textContent = "Masukkan email admin terlebih dahulu.";
+    return;
+  }
+
+  pesan.textContent = "Mengirim link reset password...";
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://kkhitthoh-beep.github.io/novac-gallery/admin.html"
+  });
+
+  pesan.textContent = error
+    ? "Gagal: " + error.message
+    : "Link reset password sudah dikirim. Periksa email Prof.";
+});
+ db.auth.getSession().then(async ({ data, error }) => {
+  if (error || !data.session) {
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+    return;
+  }
+
+  await tampilkanDashboard();
+});
 </script>
 
 </body>
