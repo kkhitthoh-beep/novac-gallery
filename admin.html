@@ -275,6 +275,41 @@ th{color:#77869b}
 </div>
 
 <script>
+ const config = window.NOVAC_CONFIG;
+
+const db = window.supabase.createClient(
+  config.supabaseUrl,
+  config.supabaseAnonKey
+);
+ async function loadProducts() {
+  const list = document.getElementById("productList");
+
+  list.innerHTML = "Memuat produk...";
+
+  const { data, error } = await db
+    .from("products")
+    .select("*");
+
+  if (error) {
+    list.innerHTML = "Gagal memuat produk: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "Belum ada produk.";
+    return;
+  }
+
+  document.getElementById("totalProducts").textContent = data.length;
+
+  list.innerHTML = data.map(p => `
+    <div class="card">
+      <b>${p.name || p.nama || p.title || "Produk"}</b>
+      <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
+      <p>Stok: ${p.stock ?? "-"}</p>
+    </div>
+  `).join("");
+ }
 function showPage(page,button){
  document.querySelectorAll('.page').forEach(el=>{
   el.classList.remove('active');
@@ -286,6 +321,7 @@ function showPage(page,button){
  });
  button.classList.add('active');
 }
+ loadProducts();
 </script>
 
 </body>
