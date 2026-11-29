@@ -281,6 +281,9 @@ const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
 );
+ db.auth.getSession().then(({ data, error }) => {
+  alert(error ? error.message : data.session ? "SESI LOGIN ADA" : "BELUM LOGIN");
+});
  async function loadProducts() {
   const list = document.getElementById("productList");
 
