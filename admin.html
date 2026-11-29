@@ -1,4 +1,4 @@
-
+bu
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -325,7 +325,11 @@ th{color:#77869b}
 
   <label>Nama Produk</label>
   <input id="namaProduk" type="text" placeholder="Contoh: Kerudung Bella" style="width:100%;padding:12px;margin:8px 0;">
-
+  <label>Deskripsi Produk</label>
+<textarea id="deskripsiProduk"
+  placeholder="Tuliskan deskripsi produk..."
+  style="width:100%;padding:12px;margin:8px 0;">
+</textarea>
   <label>Kategori</label>
   <select id="kategoriProduk" style="width:100%;padding:12px;margin:8px 0;">
   <option value="">Memuat kategori...</option>
@@ -479,6 +483,89 @@ async function loadKategori() {
     </div>
   `).join("");
  }
+async function simpanProduk() {
+  const pesan = document.getElementById("pesanProduk");
+  const tombol = document.querySelector(
+    '#formProduk button[onclick="simpanProduk()"]'
+  );
+
+  const nama = document.getElementById("namaProduk").value.trim();
+  const deskripsi = document.getElementById("deskripsiProduk").value.trim();
+  const kategori = document.getElementById("kategoriProduk").value;
+  const harga = Number(document.getElementById("hargaProduk").value);
+  const stok = Number(document.getElementById("stokProduk").value);
+  const warna = document.getElementById("warnaProduk").value.trim();
+  const foto = document.getElementById("fotoProduk").files[0];
+
+  if (!nama || !kategori || !foto) {
+    pesan.textContent = "Nama, kategori, dan foto wajib diisi.";
+    return;
+  }
+
+  if (!Number.isFinite(harga) || harga <= 0 ||
+      !Number.isInteger(stok) || stok < 0) {
+    pesan.textContent = "Periksa kembali harga dan stok.";
+    return;
+  }
+
+  tombol.disabled = true;
+  pesan.textContent = "Sedang menyimpan produk...";
+
+  let pathFoto = null;
+
+  try {
+    const namaFile = foto.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    pathFoto = Date.now() + "_" + namaFile;
+
+    const { error: uploadError } = await db.storage
+      .from("product-images")
+      .upload(pathFoto, foto, {
+        cacheControl: "3600",
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data: urlData } = db.storage
+      .from("product-images")
+      .getPublicUrl(pathFoto);
+
+    const urlFoto = urlData.publicUrl;
+
+    const { error: insertError } = await db
+      .from("products")
+      .insert({
+        name: nama,
+        descriptions: deskripsi,
+        category_id: kategori,
+        price: harga,
+        stock: stok,
+        colour: warna,
+        image_path: urlFoto,
+        is_active: true
+      });
+
+    if (insertError) throw insertError;
+
+    pesan.textContent = "Produk berhasil disimpan!";
+
+    document.getElementById("namaProduk").value = "";
+    document.getElementById("deskripsiProduk").value = "";
+    document.getElementById("kategoriProduk").value = "";
+    document.getElementById("hargaProduk").value = "";
+    document.getElementById("stokProduk").value = "";
+    document.getElementById("warnaProduk").value = "";
+    document.getElementById("fotoProduk").value = "";
+
+    await loadProducts();
+
+  } catch (error) {
+    pesan.textContent = "Gagal menyimpan: " + error.message;
+  } finally {
+    tombol.disabled = false;
+  }
+}
+
  async function loadOrders() {
   const list = document.getElementById("orderList");
 
