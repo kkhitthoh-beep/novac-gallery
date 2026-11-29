@@ -536,11 +536,11 @@ async function simpanProduk() {
       .from("products")
       .insert({
         name: nama,
-        descriptions: deskripsi,
+        description: deskripsi,
         category_id: kategori,
         price: harga,
         stock: stok,
-        color_option: warna,
+        color_options: warna,
         image_path: urlFoto,
         is_active: true
       });
