@@ -327,7 +327,9 @@ th{color:#77869b}
   <input id="namaProduk" type="text" placeholder="Contoh: Kerudung Bella" style="width:100%;padding:12px;margin:8px 0;">
 
   <label>Kategori</label>
-  <input id="kategoriProduk" type="text" placeholder="Contoh: Kerudung" style="width:100%;padding:12px;margin:8px 0;">
+  <select id="kategoriProduk" style="width:100%;padding:12px;margin:8px 0;">
+  <option value="">Memuat kategori...</option>
+</select>
 
   <label>Harga (Rp)</label>
   <input id="hargaProduk" type="number" placeholder="Contoh: 25000" style="width:100%;padding:12px;margin:8px 0;">
@@ -425,7 +427,29 @@ const db = window.supabase.createClient(
 
   await tampilkanDashboard();
 });
+async function loadKategori() {
+  const pilihan = document.getElementById("kategoriProduk");
 
+  const { data, error } = await db
+    .from("categories")
+    .select("id, name")
+    .eq("is_active", true)
+    .order("sort_order");
+
+  if (error) {
+    pilihan.innerHTML = '<option value="">Gagal memuat kategori</option>';
+    alert("Gagal memuat kategori: " + error.message);
+    return;
+  }
+
+  pilihan.innerHTML = '<option value="">Pilih kategori</option>';
+
+  data.forEach(kategori => {
+    pilihan.innerHTML += `
+      <option value="${kategori.id}">${kategori.name}</option>
+    `;
+  });
+ }
  async function loadProducts() {
   const list = document.getElementById("productList");
 
@@ -529,8 +553,8 @@ function showPage(page,button){
 });
  function bukaFormProduk() {
   document.getElementById("formProduk").style.display = "block";
+  loadKategori();
 }
-
 function tutupFormProduk() {
   document.getElementById("formProduk").style.display = "none";
 }
