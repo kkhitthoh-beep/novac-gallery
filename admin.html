@@ -590,14 +590,22 @@ async function simpanProduk() {
     return;
   }
 
-  list.innerHTML = data.map(order => `
-    <div class="card">
-      <b>${order.customer_name || order.name || "Pelanggan"}</b>
-      <p>Total: Rp${Number(order.total || order.total_amount || 0).toLocaleString("id-ID")}</p>
-      <p>Status: ${order.status || "Menunggu"}</p>
-      <p>Tanggal: ${order.created_at || "-"}</p>
-    </div>
-  `).join("");
+  
+list.innerHTML = data.map(p => `
+  <div class="card">
+    <img
+      src="${p.image_path || ''}"
+      alt="${p.name || 'Foto produk'}"
+      style="width:100%;max-width:180px;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;"
+      onerror="this.style.display='none'"
+    >
+    <b>${p.name || "Produk"}</b>
+    <p>${p.description || ""}</p>
+    <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
+    <p>Stok: ${p.stock ?? "-"}</p>
+  </div>
+`).join("");
+
  }
 function showPage(page,button){
  document.querySelectorAll('.page').forEach(el=>{
