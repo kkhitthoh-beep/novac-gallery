@@ -540,7 +540,9 @@ async function simpanProduk() {
         category_id: kategori,
         price: harga,
         stock: stok,
-        color_options: warna,
+        color_options: warna
+  ? warna.split(",").map(w => w.trim()).filter(Boolean)
+  : [],
         image_path: urlFoto,
         is_active: true
       });
