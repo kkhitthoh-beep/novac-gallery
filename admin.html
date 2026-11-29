@@ -414,7 +414,7 @@ const db = window.supabase.createClient(
   loadOrders();
  }
  document.getElementById("loginBtn").addEventListener("click", async function () {
-  alert("Tombol Lupa Password berhasil diklik!");
+  
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
   const pesan = document.getElementById("loginMessage");
@@ -660,6 +660,8 @@ function showPage(page,button){
  });
  button.classList.add('active');
 }
+ console.log("EVENT LUPA PASSWORD DIPASANG");
+ alert("Event lupa password berhasil dipasang");
  document.getElementById("forgotPasswordBtn").addEventListener("click", async function (e) {
   e.preventDefault();
 
