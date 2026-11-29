@@ -695,6 +695,16 @@ function showPage(page,button){
 }
 function tutupFormProduk() {
   document.getElementById("formProduk").style.display = "none";
+
+  produkSedangDiedit = null;
+
+  document.getElementById("judulFormProduk").textContent =
+    "Tambah Produk Baru";
+
+  document.getElementById("tombolSimpanProduk").textContent =
+    "Simpan Produk";
+
+  document.getElementById("pesanProduk").textContent = "";
 }
  async function editProduk(id) {
   const { data: p, error } = await db
@@ -721,6 +731,10 @@ function tutupFormProduk() {
   document.getElementById("fotoProduk").value = "";
 
   bukaFormProduk();
+
+document.getElementById("judulFormProduk").textContent = "Edit Produk";
+document.getElementById("tombolSimpanProduk").textContent = "Simpan Perubahan";
+document.getElementById("pesanProduk").textContent = "";
  }
 </script>
 
