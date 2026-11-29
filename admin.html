@@ -321,7 +321,7 @@ th{color:#77869b}
     </div>
    
 <div id="formProduk" style="display:none;background:white;padding:18px;border-radius:12px;margin-bottom:20px;">
-  <h3>Tambah Produk Baru</h3>
+  <h3 id="judulFormProduk">Tambah Produk Baru</h3>
 
   <label>Nama Produk</label>
   <input id="namaProduk" type="text" placeholder="Contoh: Kerudung Bella" style="width:100%;padding:12px;margin:8px 0;">
@@ -348,7 +348,7 @@ th{color:#77869b}
   <input id="fotoProduk" type="file" accept="image/*" style="width:100%;padding:12px;margin:8px 0;">
 
   <div style="display:flex;gap:10px;margin-top:15px;">
-    <button type="button" onclick="simpanProduk()">Simpan Produk</button>
+    <button type="button" id="tombolSimpanProduk" onclick="simpanProduk()">Simpan Produk</button>
     <button type="button" onclick="tutupFormProduk()">Batal</button>
   </div>
 
@@ -498,6 +498,8 @@ list.innerHTML = data.map(p => `
 
  }
 async function simpanProduk() {
+
+async function simpanProduk() {
   const pesan = document.getElementById("pesanProduk");
   const tombol = document.querySelector(
     '#formProduk button[onclick="simpanProduk()"]'
@@ -511,7 +513,7 @@ async function simpanProduk() {
   const warna = document.getElementById("warnaProduk").value.trim();
   const foto = document.getElementById("fotoProduk").files[0];
 
-  if (!nama || !kategori || !foto) {
+  if (!nama || !kategori || (!foto && !produkSedangDiedit)) {
     pesan.textContent = "Nama, kategori, dan foto wajib diisi.";
     return;
   }
@@ -525,45 +527,69 @@ async function simpanProduk() {
   tombol.disabled = true;
   pesan.textContent = "Sedang menyimpan produk...";
 
-  let pathFoto = null;
-
   try {
-    const namaFile = foto.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    pathFoto = Date.now() + "_" + namaFile;
+    let urlFoto = null;
 
-    const { error: uploadError } = await db.storage
-      .from("product-images")
-      .upload(pathFoto, foto, {
-        cacheControl: "3600",
-        upsert: false
-      });
+    if (foto) {
+      const namaFile = foto.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const pathFoto = Date.now() + "_" + namaFile;
 
-    if (uploadError) throw uploadError;
+      const { error: uploadError } = await db.storage
+        .from("product-images")
+        .upload(pathFoto, foto, {
+          cacheControl: "3600",
+          upsert: false
+        });
 
-    const { data: urlData } = db.storage
-      .from("product-images")
-      .getPublicUrl(pathFoto);
+      if (uploadError) throw uploadError;
 
-    const urlFoto = urlData.publicUrl;
+      const { data: urlData } = db.storage
+        .from("product-images")
+        .getPublicUrl(pathFoto);
 
-    const { error: insertError } = await db
-      .from("products")
-      .insert({
-        name: nama,
-        description: deskripsi,
-        category_id: kategori,
-        price: harga,
-        stock: stok,
-        color_options: warna
-  ? warna.split(",").map(w => w.trim()).filter(Boolean)
-  : [],
-        image_path: urlFoto,
-        is_active: true
-      });
+      urlFoto = urlData.publicUrl;
+    }
 
-    if (insertError) throw insertError;
+    const dataProduk = {
+      name: nama,
+      description: deskripsi,
+      category_id: kategori,
+      price: harga,
+      stock: stok,
+      color_options: warna
+        ? warna.split(",").map(w => w.trim()).filter(Boolean)
+        : [],
+      is_active: true
+    };
 
-    pesan.textContent = "Produk berhasil disimpan!";
+    let hasil;
+
+    if (produkSedangDiedit) {
+      if (urlFoto) {
+        dataProduk.image_path = urlFoto;
+      }
+
+      hasil = await db
+        .from("products")
+        .update(dataProduk)
+        .eq("id", produkSedangDiedit);
+    } else {
+      if (!urlFoto) throw new Error("Foto produk belum dipilih.");
+
+      dataProduk.image_path = urlFoto;
+
+      hasil = await db
+        .from("products")
+        .insert(dataProduk);
+    }
+
+    if (hasil.error) throw hasil.error;
+
+    pesan.textContent = produkSedangDiedit
+      ? "Produk berhasil diperbarui!"
+      : "Produk berhasil disimpan!";
+
+    produkSedangDiedit = null;
 
     document.getElementById("namaProduk").value = "";
     document.getElementById("deskripsiProduk").value = "";
@@ -581,6 +607,7 @@ async function simpanProduk() {
     tombol.disabled = false;
   }
 }
+
 
  async function loadOrders() {
   const list = document.getElementById("orderList");
