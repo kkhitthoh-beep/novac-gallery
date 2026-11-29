@@ -414,6 +414,7 @@ const db = window.supabase.createClient(
   loadOrders();
  }
  document.getElementById("loginBtn").addEventListener("click", async function () {
+  alert("Tombol Lupa Password berhasil diklik!");
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
   const pesan = document.getElementById("loginMessage");
