@@ -669,6 +669,35 @@ function showPage(page,button){
 function tutupFormProduk() {
   document.getElementById("formProduk").style.display = "none";
 }
+ async function editProduk(id) {
+  const { data: p, error } = await db
+    .from("products")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    alert("Gagal mengambil produk: " + error.message);
+    return;
+  }
+
+  produkSedangDiedit = p.id;
+
+  document.getElementById("namaProduk").value = p.name || "";
+  document.getElementById("deskripsiProduk").value = p.description || "";
+  document.getElementById("kategoriProduk").value = p.category_id || "";
+  document.getElementById("hargaProduk").value = p.price || "";
+  document.getElementById("stokProduk").value = p.stock ?? "";
+  document.getElementById("warnaProduk").value =
+    (p.color_options || []).join(", ");
+
+  document.getElementById("fotoProduk").value = "";
+
+  bukaFormProduk();
+ }
+</script>
+
+</body>
 </script>
 
 </body>
