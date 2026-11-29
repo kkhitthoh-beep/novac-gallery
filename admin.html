@@ -391,7 +391,8 @@ th{color:#77869b}
 
 <script>
  const config = window.NOVAC_CONFIG;
-
+console.log("CONFIG NOVAC:", config);
+console.log("SUPABASE:", window.supabase);
 const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
