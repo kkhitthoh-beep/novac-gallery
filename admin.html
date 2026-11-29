@@ -475,13 +475,26 @@ async function loadKategori() {
 
   document.getElementById("totalProducts").textContent = data.length;
 
-  list.innerHTML = data.map(p => `
-    <div class="card">
-      <b>${p.name || p.nama || p.title || "Produk"}</b>
-      <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
-      <p>Stok: ${p.stock ?? "-"}</p>
-    </div>
-  `).join("");
+  
+list.innerHTML = data.map(p => `
+  <div class="card">
+    <img
+      src="${p.image_path || ''}"
+      alt="${p.name || 'Foto produk'}"
+      style="width:100%;max-width:180px;height:150px;object-fit:cover;border-radius:10px;"
+    >
+
+    <b>${p.name || "Produk"}</b>
+    <p>${p.description || ""}</p>
+    <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
+    <p>Stok: ${p.stock ?? "-"}</p>
+
+    <button type="button" onclick="editProduk('${p.id}')">
+      Edit Produk
+    </button>
+  </div>
+`).join("");
+
  }
 async function simpanProduk() {
   const pesan = document.getElementById("pesanProduk");
