@@ -1,4 +1,4 @@
-hbunganbu
+ujianhbunganbu
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -230,6 +230,25 @@ th{color:#77869b}
 
   <p id="loginMessage"></p>
  </div>
+<div id="newPasswordBox"
+style="display:none;max-width:400px;margin:50px auto;padding:25px;background:white;border-radius:12px;">
+
+  <h2>BUAT PASSWORD BARU</h2>
+
+  <input
+    id="newPassword"
+    type="password"
+    placeholder="Masukkan password baru"
+    style="width:100%;padding:12px;margin:10px 0;"
+  >
+
+  <button id="saveNewPasswordBtn">
+    SIMPAN PASSWORD
+  </button>
+
+  <p id="resetMessage"></p>
+</div>
+
 <div class="layout" id="adminDashboard" style="display:none;">
 
 <aside class="sidebar">
@@ -697,14 +716,63 @@ function showPage(page,button){
     ? "Gagal: " + error.message
     : "Link reset password sudah dikirim. Periksa email Prof.";
 });
- db.auth.getSession().then(async ({ data, error }) => {
-  if (error || !data.session) {
-    document.getElementById("adminLogin").style.display = "block";
-    document.getElementById("adminDashboard").style.display = "none";
+document.getElementById("saveNewPasswordBtn")
+.addEventListener("click", async function () {
+
+  const password = document.getElementById("newPassword").value;
+  const pesan = document.getElementById("resetMessage");
+
+  if (password.length < 6) {
+    pesan.textContent = "Password minimal 6 karakter.";
     return;
   }
 
-  await tampilkanDashboard();
+  pesan.textContent = "Menyimpan password baru...";
+
+  const { error } = await db.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    pesan.textContent = "Gagal: " + error.message;
+    return;
+  }
+
+  pesan.textContent = "Password berhasil diperbarui!";
+
+  await db.auth.signOut();
+
+  document.getElementById("newPasswordBox").style.display = "none";
+  document.getElementById("adminLogin").style.display = "block";
+});
+
+db.auth.onAuthStateChange((event, session) => {
+
+  const login = document.getElementById("adminLogin");
+  const dashboard = document.getElementById("adminDashboard");
+  const resetBox = document.getElementById("newPasswordBox");
+
+  if (event === "PASSWORD_RECOVERY") {
+    login.style.display = "none";
+    dashboard.style.display = "none";
+    resetBox.style.display = "block";
+    return;
+  }
+
+  if (event === "SIGNED_OUT" || !session) {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    resetBox.style.display = "none";
+    return;
+  }
+
+  if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+    resetBox.style.display = "none";
+    setTimeout(() => {
+  tampilkanDashboard();
+}, 0);
+  }
+
 });
  function bukaFormProduk() {
   document.getElementById("formProduk").style.display = "block";
