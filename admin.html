@@ -187,29 +187,74 @@ th{color:#77869b}
  .sidebar{width:190px}
  .stats{grid-template-columns:repeat(2,1fr)}
 }
+
 @media(max-width:600px){
- .layout {
-  display: block !important;
- }
- .layout{display:block}
- .sidebar{width:100%;padding:17px}
- .brand{font-size:21px}
- .subtitle{margin-bottom:15px}
- .menu-label{margin-top:12px}
- .nav{
-  display:inline-block;
-  width:auto;
-  padding:10px;
-  font-size:12px;
- }
- .topbar{padding:16px}
- .content{padding:17px}
- .stats{gap:10px}
- .card{padding:15px}
- .card-value{font-size:20px}
- .section{padding:15px;overflow-x:auto}
- table{min-width:480px}
+  .layout{
+    display:block !important;
+    width:100%;
+  }
+
+  .sidebar{
+    width:100%;
+    padding:17px;
+  }
+
+  .brand{font-size:21px}
+  .subtitle{margin-bottom:15px}
+  .menu-label{margin-top:12px}
+
+  .nav{
+    display:inline-block;
+    width:auto;
+    padding:10px;
+    font-size:12px;
+  }
+
+  .main{
+    width:100%;
+    min-width:0;
+  }
+
+  .topbar{padding:16px}
+
+  .content{
+    width:100%;
+    padding:12px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .card{
+    min-width:0;
+    padding:15px;
+  }
+
+  .card-value{font-size:20px}
+
+  .section{
+    width:100%;
+    min-width:0;
+    padding:12px;
+    overflow-x:auto;
+  }
+
+  #productList{
+    width:100%;
+    min-width:0;
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  .product-card{
+    width:100%;
+    min-width:0;
+  }
+
+  table{min-width:480px}
 }
+
 
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
