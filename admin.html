@@ -163,6 +163,25 @@ th{color:#77869b}
   overflow-wrap: anywhere;
   margin: 8px 0;
 }
+ #productList {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  min-width: 0;
+  gap: 14px;
+}
+
+.product-card {
+  width: 100%;
+  min-width: 0;
+  display: block;
+}
+
+.product-card p {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+ }
 .page.active{display:block}
 @media(max-width:850px){
  .sidebar{width:190px}
