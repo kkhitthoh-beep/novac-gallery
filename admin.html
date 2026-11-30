@@ -106,6 +106,13 @@ body{
  border-radius:13px;
  border:1px solid #e9edf4;
 }
+ .section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-wrap: break-word;
+ }
 .section h3{margin:0 0 18px}
 table{
  width:100%;
@@ -131,6 +138,31 @@ th{color:#77869b}
  font-size:11px;
 }
 .page{display:none}
+ .product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: white;
+  border: 1px solid #e9edf4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  max-width: 180px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card p {
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
 .page.active{display:block}
 @media(max-width:850px){
  .sidebar{width:190px}
@@ -457,7 +489,7 @@ async function loadKategori() {
 
   
 list.innerHTML = data.map(p => `
-  <div class="card">
+  <div class="product-card">
     <img
       src="${p.image_path || ''}"
       alt="${p.name || 'Foto produk'}"
