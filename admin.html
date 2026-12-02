@@ -397,19 +397,22 @@ const db = window.supabase.createClient(
   config.supabaseAnonKey
 );
  let produkSedangDiedit = null;
- async function tampilkanDashboard() {
+
+async function tampilkanDashboard() {
   const login = document.getElementById("adminLogin");
   const dashboard = document.getElementById("adminDashboard");
   const pesan = document.getElementById("loginMessage");
 
-  // Periksa sesi terlebih dahulu. Jangan menghapus sesi hanya karena RPC gagal.
-  const { data: sessionData, error: sessionError } = await db.auth.getSession();
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
   if (sessionError) {
     login.style.display = "block";
     dashboard.style.display = "none";
     pesan.textContent = "Gagal memeriksa sesi: " + sessionError.message;
     return;
   }
+
   if (!sessionData.session) {
     login.style.display = "block";
     dashboard.style.display = "none";
@@ -418,28 +421,35 @@ const db = window.supabase.createClient(
   }
 
   pesan.textContent = "Memeriksa hak akses administrator...";
+
   const { data, error } = await db.rpc("is_novac_admin");
 
   if (error) {
     login.style.display = "block";
     dashboard.style.display = "none";
-    pesan.textContent = "Sesi login ditemukan, tetapi pemeriksaan admin gagal: " + error.message;
-    console.error("Pemeriksaan is_novac_admin gagal:", error);
+    pesan.textContent =
+      "Pemeriksaan admin gagal: " + error.message;
+    console.error(error);
     return;
   }
+
   if (data !== true) {
     login.style.display = "block";
     dashboard.style.display = "none";
-    pesan.textContent = "Akun berhasil login, tetapi fungsi is_novac_admin tidak mengembalikan TRUE. Periksa role pada tabel profiles.";
-    console.warn("Hasil is_novac_admin:", data);
+    pesan.textContent =
+      "Hak akses admin tidak ditemukan. Periksa role pada profiles.";
+    console.warn("Hasil pemeriksaan admin:", data);
     return;
   }
 
   pesan.textContent = "";
   login.style.display = "none";
   dashboard.style.display = "flex";
+
   loadProducts();
   loadOrders();
+}
+
  }
  document.getElementById("loginBtn").addEventListener("click", async function () {
   
