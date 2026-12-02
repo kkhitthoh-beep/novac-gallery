@@ -251,7 +251,7 @@ th{color:#77869b}
   <h3>Admin Panel</h3>
   <div class="profile">● Administrator</div>
  </div>
-
+<button id="logoutBtn" type="button">Logout</button>
  <div class="content">
 
   <div id="dashboard" class="page active">
@@ -448,7 +448,6 @@ async function tampilkanDashboard() {
 
   loadProducts();
   loadOrders();
-}
 
  }
  document.getElementById("loginBtn").addEventListener("click", async function () {
@@ -778,11 +777,15 @@ function showPage(page,button){
     : "Link reset password sudah dikirim. Periksa email Prof.";
 });
 
-db.auth.getSession().then(async () => {
-  await tampilkanDashboard();
-});
 
-}).catch(error => {
+db.auth.getSession()
+  .then(() => tampilkanDashboard())
+  .catch(error => {
+    document.getElementById("loginMessage").textContent =
+      "Kesalahan saat memulihkan sesi: " + error.message;
+    console.error(error);
+  });
+
   document.getElementById("loginMessage").textContent = "Kesalahan saat memulihkan sesi: " + error.message;
   console.error(error);
 });
