@@ -1,4 +1,4 @@
-ujianhbunganbu
+hbunganbu
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -106,13 +106,6 @@ body{
  border-radius:13px;
  border:1px solid #e9edf4;
 }
- .section {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-wrap: break-word;
- }
 .section h3{margin:0 0 18px}
 table{
  width:100%;
@@ -138,175 +131,79 @@ th{color:#77869b}
  font-size:11px;
 }
 .page{display:none}
- .product-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  padding: 15px;
-  margin-bottom: 15px;
-  background: white;
-  border: 1px solid #e9edf4;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.product-card img {
-  width: 100%;
-  max-width: 180px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.product-card p {
-  overflow-wrap: anywhere;
-  margin: 8px 0;
-}
- #productList {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 100%;
-  min-width: 0;
-  gap: 14px;
-}
-
-.product-card {
-  width: 100%;
-  min-width: 0;
-  display: block;
-}
-
-.product-card p {
-  white-space: normal;
-  overflow-wrap: break-word;
-  line-height: 1.5;
- }
 .page.active{display:block}
 @media(max-width:850px){
  .sidebar{width:190px}
  .stats{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:600px){
-  .layout{
-    display:block !important;
-    width:100%;
-  }
-
-  .sidebar{
-    width:100%;
-    padding:17px;
-  }
-
-  .brand{font-size:21px}
-  .subtitle{margin-bottom:15px}
-  .menu-label{margin-top:12px}
-
-  .nav{
-    display:inline-block;
-    width:auto;
-    padding:10px;
-    font-size:12px;
-  }
-
-  .main{
-    width:100%;
-    min-width:0;
-  }
-
-  .topbar{padding:16px}
-
-  .content{
-    width:100%;
-    padding:12px;
-  }
-
-  .stats{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .card{
-    min-width:0;
-    padding:15px;
-  }
-
-  .card-value{font-size:20px}
-
-  .section{
-    width:100%;
-    min-width:0;
-    padding:12px;
-    overflow-x:auto;
-  }
-
-  #productList{
-    width:100%;
-    min-width:0;
-    grid-template-columns:minmax(0,1fr);
-  }
-
-  .product-card{
-    width:100%;
-    min-width:0;
-  }
-
-  table{min-width:480px}
+ .layout{display:block}
+ .sidebar{width:100%;padding:17px}
+ .brand{font-size:21px}
+ .subtitle{margin-bottom:15px}
+ .menu-label{margin-top:12px}
+ .nav{
+  display:inline-block;
+  width:auto;
+  padding:10px;
+  font-size:12px;
+ }
+ .topbar{padding:16px}
+ .content{padding:17px}
+ .stats{gap:10px}
+ .card{padding:15px}
+ .card-value{font-size:20px}
+ .section{padding:15px;overflow-x:auto}
+ table{min-width:480px}
 }
-
-
-/* PERBAIKAN TAMPILAN HP PORTRAIT */
-@media (max-width: 600px) {
-  .topbar {
+ /* RESPONSIVE UNTUK HP */
+@media (max-width: 768px) {
+  .layout {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .topbar > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    width: 100%;
+    min-width: 0;
   }
 
   .sidebar {
-    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
   }
 
-  .sidebar .nav {
-    margin: 3px;
+  .main, main {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
   }
 
-  #productList {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  .card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 12px;
   }
 
-  .product-card {
+  .page {
+    width: 100%;
+    min-width: 0;
+  }
+
+  table {
     display: block;
-    width: 100%;
     max-width: 100%;
-    overflow-wrap: anywhere;
+    overflow-x: auto;
   }
 
-  .product-card img {
-    width: 100%;
-    max-width: 180px;
-    height: 150px;
-    object-fit: cover;
+  img {
+    max-width: 100%;
+    height: auto;
   }
 
-  .product-card p {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
+  body {
+    overflow-x: hidden;
   }
 }
-
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -333,25 +230,6 @@ th{color:#77869b}
 
   <p id="loginMessage"></p>
  </div>
-<div id="newPasswordBox"
-style="display:none;max-width:400px;margin:50px auto;padding:25px;background:white;border-radius:12px;">
-
-  <h2>BUAT PASSWORD BARU</h2>
-
-  <input
-    id="newPassword"
-    type="password"
-    placeholder="Masukkan password baru"
-    style="width:100%;padding:12px;margin:10px 0;"
-  >
-
-  <button id="saveNewPasswordBtn">
-    SIMPAN PASSWORD
-  </button>
-
-  <p id="resetMessage"></p>
-</div>
-
 <div class="layout" id="adminDashboard" style="display:none;">
 
 <aside class="sidebar">
@@ -371,24 +249,8 @@ style="display:none;max-width:400px;margin:50px auto;padding:25px;background:whi
 
  <div class="topbar">
   <h3>Admin Panel</h3>
-<div style="display:flex;align-items:center;gap:12px;">
   <div class="profile">● Administrator</div>
-  <button onclick="logoutAdmin()"
-    style="padding:10px 14px;border:0;border-radius:8px;background:#dc3545;color:white;">
-    Logout
-
-<div class="main">
-
- <div class="topbar">
-  <h3>Admin Panel</h3>
-<div style="display:flex;align-items:center;gap:12px;">
-  <div class="profile">● Administrator</div>
-  <button onclick="logoutAdmin()"
-    style="padding:10px 14px;border:0;border-radius:8px;background:#dc3545;color:white;">
-    Logout
-  </button>
-</div>
-</div>
+ </div>
 
  <div class="content">
 
@@ -498,6 +360,9 @@ style="display:none;max-width:400px;margin:50px auto;padding:25px;background:whi
   </div>
 </div>
 
+   </div>
+  </div>
+
   <div id="orders" class="page">
    <div class="welcome">
     <h2>Manajemen Pesanan</h2>
@@ -526,8 +391,7 @@ style="display:none;max-width:400px;margin:50px auto;padding:25px;background:whi
 
 <script>
  const config = window.NOVAC_CONFIG;
-console.log("CONFIG NOVAC:", config);
-console.log("SUPABASE:", window.supabase);
+
 const db = window.supabase.createClient(
   config.supabaseUrl,
   config.supabaseAnonKey
@@ -615,7 +479,7 @@ async function loadKategori() {
 
   
 list.innerHTML = data.map(p => `
-  <div class="product-card">
+  <div class="card">
     <img
       src="${p.image_path || ''}"
       alt="${p.name || 'Foto produk'}"
@@ -634,7 +498,6 @@ list.innerHTML = data.map(p => `
 `).join("");
 
  }
-
 async function simpanProduk() {
   const pesan = document.getElementById("pesanProduk");
   const tombol = document.querySelector(
@@ -747,7 +610,6 @@ async function simpanProduk() {
 
  async function loadOrders() {
   const list = document.getElementById("orderList");
-
   if (!list) return;
 
   list.innerHTML = "Memuat pesanan...";
@@ -759,41 +621,92 @@ async function simpanProduk() {
 
   if (error) {
     list.innerHTML = "Gagal memuat pesanan: " + error.message;
+    document.getElementById("totalOrders").textContent = "—";
+    document.getElementById("recentOrders").innerHTML =
+      '<tr><td colspan="3" class="empty">Pesanan tidak dapat dimuat.</td></tr>';
     return;
   }
 
-  if (!data || data.length === 0) {
-    list.innerHTML = "Belum ada pesanan.";
+  const orders = data || [];
+  document.getElementById("totalOrders").textContent = orders.length;
+
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+
+  const getTotal = order => {
+    const value = order.total_amount ?? order.total ?? order.grand_total ?? 0;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : 0;
+  };
+
+  const revenue = orders.reduce((sum, order) => sum + getTotal(order), 0);
+  document.getElementById("totalRevenue").textContent =
+    "Rp" + revenue.toLocaleString("id-ID");
+
+  if (orders.length === 0) {
+    list.innerHTML = '<p class="empty">Belum ada pesanan.</p>';
+    document.getElementById("recentOrders").innerHTML =
+      '<tr><td colspan="3" class="empty">Belum ada pesanan.</td></tr>';
     return;
   }
 
-  
-list.innerHTML = data.map(p => `
-  <div class="card">
-    <img
-      src="${p.image_path || ''}"
-      alt="${p.name || 'Foto produk'}"
-      style="width:100%;max-width:180px;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;"
-      onerror="this.style.display='none'"
-    >
-    <b>${p.name || "Produk"}</b>
-    <p>${p.description || ""}</p>
-    <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
-    <p>Stok: ${p.stock ?? "-"}</p>
-  </div>
-`).join("");
+  const orderRows = orders.map(order => {
+    const code = order.order_code ?? order.order_number ?? order.id ?? "-";
+    const status = order.status ?? "Menunggu";
+    return `
+      <tr>
+        <td>${escapeHTML(code)}</td>
+        <td><span class="status">${escapeHTML(status)}</span></td>
+        <td>Rp${getTotal(order).toLocaleString("id-ID")}</td>
+      </tr>`;
+  }).join("");
 
- }
- async function logoutAdmin() {
+  list.innerHTML = `
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Kode Pesanan</th><th>Status</th><th>Total</th><th>Tanggal</th></tr></thead>
+        <tbody>
+          ${orders.map(order => {
+            const code = order.order_code ?? order.order_number ?? order.id ?? "-";
+            const status = order.status ?? "Menunggu";
+            const date = order.created_at
+              ? new Date(order.created_at).toLocaleString("id-ID")
+              : "-";
+            return `<tr>
+              <td>${escapeHTML(code)}</td>
+              <td><span class="status">${escapeHTML(status)}</span></td>
+              <td>Rp${getTotal(order).toLocaleString("id-ID")}</td>
+              <td>${escapeHTML(date)}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>`;
+
+  document.getElementById("recentOrders").innerHTML = orders
+    .slice(0, 5)
+    .map(order => {
+      const code = order.order_code ?? order.order_number ?? order.id ?? "-";
+      const status = order.status ?? "Menunggu";
+      return `<tr>
+        <td>${escapeHTML(code)}</td>
+        <td><span class="status">${escapeHTML(status)}</span></td>
+        <td>Rp${getTotal(order).toLocaleString("id-ID")}</td>
+      </tr>`;
+    }).join("");
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async function () {
   const { error } = await db.auth.signOut();
-
   if (error) {
     alert("Gagal logout: " + error.message);
     return;
   }
+  document.getElementById("adminDashboard").style.display = "none";
+  document.getElementById("adminLogin").style.display = "block";
+});
 
-  location.reload();
- }
 function showPage(page,button){
  document.querySelectorAll('.page').forEach(el=>{
   el.classList.remove('active');
@@ -805,7 +718,8 @@ function showPage(page,button){
  });
  button.classList.add('active');
 }
- 
+ console.log("EVENT LUPA PASSWORD DIPASANG");
+ alert("Event lupa password berhasil dipasang");
  document.getElementById("forgotPasswordBtn").addEventListener("click", async function (e) {
   e.preventDefault();
 
@@ -827,63 +741,14 @@ function showPage(page,button){
     ? "Gagal: " + error.message
     : "Link reset password sudah dikirim. Periksa email Prof.";
 });
-document.getElementById("saveNewPasswordBtn")
-.addEventListener("click", async function () {
-
-  const password = document.getElementById("newPassword").value;
-  const pesan = document.getElementById("resetMessage");
-
-  if (password.length < 6) {
-    pesan.textContent = "Password minimal 6 karakter.";
+ db.auth.getSession().then(async ({ data, error }) => {
+  if (error || !data.session) {
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
     return;
   }
 
-  pesan.textContent = "Menyimpan password baru...";
-
-  const { error } = await db.auth.updateUser({
-    password: password
-  });
-
-  if (error) {
-    pesan.textContent = "Gagal: " + error.message;
-    return;
-  }
-
-  pesan.textContent = "Password berhasil diperbarui!";
-
-  await db.auth.signOut();
-
-  document.getElementById("newPasswordBox").style.display = "none";
-  document.getElementById("adminLogin").style.display = "block";
-});
-
-db.auth.onAuthStateChange((event, session) => {
-
-  const login = document.getElementById("adminLogin");
-  const dashboard = document.getElementById("adminDashboard");
-  const resetBox = document.getElementById("newPasswordBox");
-
-  if (event === "PASSWORD_RECOVERY") {
-    login.style.display = "none";
-    dashboard.style.display = "none";
-    resetBox.style.display = "block";
-    return;
-  }
-
-  if (event === "SIGNED_OUT" || !session) {
-    login.style.display = "block";
-    dashboard.style.display = "none";
-    resetBox.style.display = "none";
-    return;
-  }
-
-  if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
-    resetBox.style.display = "none";
-    setTimeout(() => {
-  tampilkanDashboard();
-}, 0);
-  }
-
+  await tampilkanDashboard();
 });
  function bukaFormProduk() {
   document.getElementById("formProduk").style.display = "block";
