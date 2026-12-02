@@ -398,18 +398,46 @@ const db = window.supabase.createClient(
 );
  let produkSedangDiedit = null;
  async function tampilkanDashboard() {
-  const { data, error } = await db.rpc("is_novac_admin");
+  const login = document.getElementById("adminLogin");
+  const dashboard = document.getElementById("adminDashboard");
+  const pesan = document.getElementById("loginMessage");
 
-  if (error || data !== true) {
-    await db.auth.signOut();
-    document.getElementById("adminLogin").style.display = "block";
-    document.getElementById("adminDashboard").style.display = "none";
+  // Periksa sesi terlebih dahulu. Jangan menghapus sesi hanya karena RPC gagal.
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
+  if (sessionError) {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    pesan.textContent = "Gagal memeriksa sesi: " + sessionError.message;
+    return;
+  }
+  if (!sessionData.session) {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    pesan.textContent = "Sesi login tidak ditemukan. Silakan masuk kembali.";
     return;
   }
 
-  document.getElementById("adminLogin").style.display = "none";
-  document.getElementById("adminDashboard").style.display = "flex";
+  pesan.textContent = "Memeriksa hak akses administrator...";
+  const { data, error } = await db.rpc("is_novac_admin");
 
+  if (error) {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    pesan.textContent = "Sesi login ditemukan, tetapi pemeriksaan admin gagal: " + error.message;
+    console.error("Pemeriksaan is_novac_admin gagal:", error);
+    return;
+  }
+  if (data !== true) {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+    pesan.textContent = "Akun berhasil login, tetapi fungsi is_novac_admin tidak mengembalikan TRUE. Periksa role pada tabel profiles.";
+    console.warn("Hasil is_novac_admin:", data);
+    return;
+  }
+
+  pesan.textContent = "";
+  login.style.display = "none";
+  dashboard.style.display = "flex";
   loadProducts();
   loadOrders();
  }
@@ -718,8 +746,6 @@ function showPage(page,button){
  });
  button.classList.add('active');
 }
- console.log("EVENT LUPA PASSWORD DIPASANG");
- alert("Event lupa password berhasil dipasang");
  document.getElementById("forgotPasswordBtn").addEventListener("click", async function (e) {
   e.preventDefault();
 
@@ -742,13 +768,22 @@ function showPage(page,button){
     : "Link reset password sudah dikirim. Periksa email Prof.";
 });
  db.auth.getSession().then(async ({ data, error }) => {
-  if (error || !data.session) {
+  if (error) {
     document.getElementById("adminLogin").style.display = "block";
     document.getElementById("adminDashboard").style.display = "none";
+    document.getElementById("loginMessage").textContent = "Gagal memulihkan sesi: " + error.message;
     return;
   }
-
+  if (!data.session) {
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+    document.getElementById("loginMessage").textContent = "Sesi tidak ditemukan. Silakan login.";
+    return;
+  }
   await tampilkanDashboard();
+}).catch(error => {
+  document.getElementById("loginMessage").textContent = "Kesalahan saat memulihkan sesi: " + error.message;
+  console.error(error);
 });
  function bukaFormProduk() {
   document.getElementById("formProduk").style.display = "block";
