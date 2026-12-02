@@ -786,10 +786,7 @@ db.auth.getSession()
     console.error(error);
   });
 
-  document.getElementById("loginMessage").textContent = "Kesalahan saat memulihkan sesi: " + error.message;
-  console.error(error);
-});
- function bukaFormProduk() {
+function bukaFormProduk() {
   document.getElementById("formProduk").style.display = "block";
   loadKategori();
 }
