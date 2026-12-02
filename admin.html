@@ -777,20 +777,11 @@ function showPage(page,button){
     ? "Gagal: " + error.message
     : "Link reset password sudah dikirim. Periksa email Prof.";
 });
- db.auth.getSession().then(async ({ data, error }) => {
-  if (error) {
-    document.getElementById("adminLogin").style.display = "block";
-    document.getElementById("adminDashboard").style.display = "none";
-    document.getElementById("loginMessage").textContent = "Gagal memulihkan sesi: " + error.message;
-    return;
-  }
-  if (!data.session) {
-    document.getElementById("adminLogin").style.display = "block";
-    document.getElementById("adminDashboard").style.display = "none";
-    document.getElementById("loginMessage").textContent = "Sesi tidak ditemukan. Silakan login.";
-    return;
-  }
+
+db.auth.getSession().then(async () => {
   await tampilkanDashboard();
+});
+
 }).catch(error => {
   document.getElementById("loginMessage").textContent = "Kesalahan saat memulihkan sesi: " + error.message;
   console.error(error);
