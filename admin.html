@@ -7,110 +7,6 @@ hbunganbu
 <title>NOVAC | Admin Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f6fb;
- color:#17243a;
-}
-.layout{display:flex;min-height:100vh}
-.sidebar{
- width:245px;
- background:#142d50;
- color:white;
- padding:25px 17px;
- flex-shrink:0;
-}
-.brand{
- font-size:24px;
- font-weight:bold;
- letter-spacing:2px;
- margin:8px 10px 5px;
-}
-.subtitle{
- color:#9db1ce;
- font-size:12px;
- margin:0 10px 35px;
-}
-.menu-label{
- font-size:11px;
- color:#8fa6c5;
- margin:22px 10px 10px;
-}
-.nav{
- display:block;
- width:100%;
- padding:14px;
- margin:5px 0;
- border:0;
- border-radius:9px;
- background:transparent;
- color:#d7e3f3;
- text-align:left;
- font-size:14px;
- cursor:pointer;
-}
-.nav.active,.nav:hover{
- background:#244b7d;
- color:white;
-}
-.main{flex:1;min-width:0}
-.topbar{
- background:white;
- padding:19px 28px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #e8edf4;
-}
-.topbar h3{margin:0;font-size:18px}
-.profile{
- background:#e7effb;
- color:#173d78;
- border-radius:30px;
- padding:10px 15px;
- font-size:13px;
-}
-.content{padding:28px}
-.welcome{margin-bottom:25px}
-.welcome h2{margin:0 0 8px}
-.welcome p{color:#77869b;margin:0;font-size:14px}
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:16px;
-}
-.card{
- background:white;
- padding:21px;
- border-radius:13px;
- border:1px solid #e9edf4;
- box-shadow:0 3px 12px #17243a08;
-}
-.card-label{color:#77869b;font-size:13px}
-.card-value{
- font-size:25px;
- font-weight:bold;
- margin-top:13px;
- color:#173d78;
-}
-.card-icon{
- font-size:21px;
- margin-bottom:13px;
-}
-.section{
- background:white;
- margin-top:25px;
- padding:22px;
- border-radius:13px;
- border:1px solid #e9edf4;
-}
-.section h3{margin:0 0 18px}
-table{
- width:100%;
- border-collapse:collapse;
-
 * {
   box-sizing: border-box;
 }
@@ -138,9 +34,9 @@ body {
 .layout {
   display: flex;
   min-height: 100vh;
+  width: 100%;
 }
 
-/* SIDEBAR */
 .sidebar {
   width: 245px;
   flex-shrink: 0;
@@ -182,17 +78,15 @@ body {
   text-align: left;
   font-size: 14px;
   cursor: pointer;
-  transition: .2s;
 }
 
-.nav:hover,
-.nav.active {
+.nav.active,
+.nav:hover {
   background: var(--navy-light);
   color: white;
   border-left: 3px solid var(--gold);
 }
 
-/* MAIN CONTENT */
 .main {
   flex: 1;
   min-width: 0;
@@ -225,6 +119,7 @@ body {
 
 .content {
   padding: 30px;
+  width: 100%;
 }
 
 .welcome {
@@ -243,7 +138,6 @@ body {
   font-size: 14px;
 }
 
-/* STATISTICS */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -256,6 +150,7 @@ body {
   border-radius: 14px;
   border: 1px solid var(--border);
   box-shadow: 0 4px 15px rgba(20,45,80,.04);
+  min-width: 0;
 }
 
 .card-icon {
@@ -275,7 +170,6 @@ body {
   color: var(--navy);
 }
 
-/* SECTION */
 .section {
   background: white;
   margin-top: 25px;
@@ -283,6 +177,7 @@ body {
   border-radius: 14px;
   border: 1px solid var(--border);
   box-shadow: 0 4px 15px rgba(20,45,80,.03);
+  min-width: 0;
 }
 
 .section h3 {
@@ -290,7 +185,6 @@ body {
   color: var(--navy);
 }
 
-/* BUTTON */
 button:not(.nav) {
   cursor: pointer;
   transition: .2s;
@@ -308,13 +202,6 @@ button:not(.nav) {
   font-weight: bold;
 }
 
-#logoutBtn:hover,
-#loginBtn:hover,
-#formProduk button:hover,
-.section button:hover {
-  background: var(--navy-light);
-}
-
 #logoutBtn {
   margin: 12px 28px;
   background: var(--gold);
@@ -325,7 +212,6 @@ button:not(.nav) {
   background: #d8bc7e;
 }
 
-/* FORM */
 input,
 select,
 textarea {
@@ -350,7 +236,6 @@ label {
   color: var(--navy);
 }
 
-/* TABLE */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -383,7 +268,6 @@ th {
   padding: 25px;
 }
 
-/* PRODUCT */
 #productList {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -404,9 +288,9 @@ th {
   border: 1px solid var(--border);
 }
 
-/* PAGE NAVIGATION */
 .page {
   display: none;
+  width: 100%;
 }
 
 .page.active {
@@ -419,16 +303,12 @@ th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sidebar {
-    width: 210px;
-  }
-
   .content {
     padding: 22px;
   }
 }
 
-/* MOBILE */
+/* HP */
 @media (max-width: 600px) {
   .layout {
     flex-direction: column;
@@ -455,11 +335,8 @@ th {
     display: inline-block;
     width: auto;
     padding: 10px 12px;
+    margin: 4px 2px;
     font-size: 12px;
-  }
-
-  .main {
-    width: 100%;
   }
 
   .topbar {
@@ -509,55 +386,6 @@ th {
   }
 }
 
-/* PERBAIKAN TATA LETAK NOVAC DI HP */
-@media screen and (max-width: 850px) {
-  .layout {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-  }
-
-  .sidebar {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 16px !important;
-  }
-
-  .main {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  .content {
-    width: 100% !important;
-    padding: 16px !important;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .page {
-    display: none !important;
-    width: 100% !important;
-  }
-
-  .page.active {
-    display: block !important;
-  }
-
-  .nav {
-    display: inline-block !important;
-    width: auto !important;
-    padding: 10px !important;
-  }
-
-  .section {
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: auto;
-  }
-}
 
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
