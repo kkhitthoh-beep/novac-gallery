@@ -72,7 +72,11 @@ let selectedCategory = "all";
     return;
   }
 
-  categories = data || [];
+  const kategoriUtama = ["atk", "hijab", "skincare", "makeup", "parfum"];
+
+categories = (data || []).filter(category =>
+  kategoriUtama.includes(String(category.name || "").trim().toLowerCase())
+);
 
   const host = $("category-filter");
   host.innerHTML = "";
