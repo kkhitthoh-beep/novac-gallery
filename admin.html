@@ -509,6 +509,56 @@ th {
   }
 }
 
+/* PERBAIKAN TATA LETAK NOVAC DI HP */
+@media screen and (max-width: 850px) {
+  .layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px !important;
+  }
+
+  .main {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .content {
+    width: 100% !important;
+    padding: 16px !important;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .page {
+    display: none !important;
+    width: 100% !important;
+  }
+
+  .page.active {
+    display: block !important;
+  }
+
+  .nav {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 10px !important;
+  }
+
+  .section {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto;
+  }
+}
+
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
