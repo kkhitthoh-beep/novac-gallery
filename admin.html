@@ -708,13 +708,72 @@ list.innerHTML = data.map(p => `
     <p>Harga: Rp${Number(p.price || 0).toLocaleString("id-ID")}</p>
     <p>Stok: ${p.stock ?? "-"}</p>
 
-    <button type="button" onclick="editProduk('${p.id}')">
-      Edit Produk
-    </button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <button type="button" onclick="editProduk('${p.id}')">
+    Edit Produk
+  </button>
+
+  <button
+    type="button"
+    onclick="hapusProduk('${p.id}')"
+    style="background:#dc3545;color:white;"
+  >
+    Hapus Produk
+  </button>
+</div>
   </div>
 `).join("");
-
+.from(\"products\")
  }
+  async function hapusProduk(id) {
+  const yakin = confirm(
+    "Yakin ingin menghapus produk ini?"
+  );
+
+  if (!yakin) return;
+
+  try {
+    const { data: produk, error: ambilError } = await db
+      .from("products")
+      .select("id, image_path")
+      .eq("id", id)
+      .single();
+
+    if (ambilError) throw ambilError;
+
+    const { error: hapusError } = await db
+      .from("products")
+      .delete()
+      .eq("id", id);
+
+    if (hapusError) throw hapusError;
+
+    if (produk.image_path) {
+      const penanda = "/storage/v1/object/public/product-images/";
+      const posisi = produk.image_path.indexOf(penanda);
+
+      if (posisi !== -1) {
+        const pathFoto = decodeURIComponent(
+          produk.image_path.substring(posisi + penanda.length)
+        );
+
+        const { error: fotoError } = await db.storage
+          .from("product-images")
+          .remove([pathFoto]);
+
+        if (fotoError) {
+          alert("Produk terhapus, tetapi foto gagal dihapus: " + fotoError.message);
+        }
+      }
+    }
+
+    await loadProducts();
+    alert("Produk berhasil dihapus!");
+
+  } catch (error) {
+    alert("Gagal menghapus produk: " + error.message);
+  }
+  }
 async function simpanProduk() {
   const pesan = document.getElementById("pesanProduk");
   const tombol = document.querySelector(
