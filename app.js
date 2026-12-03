@@ -3,36 +3,108 @@
   const $ = (id) => document.getElementById(id);
   const rupiah = (value) => new Intl.NumberFormat("id-ID", {style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0);
   let supabase = null;
-  let products = [];
-  let cart = [];
-
+let products = [];
+let cart = [];
+let categories = [];
+let selectedCategory = "all"; 
   function setStatus(message) { $("status").textContent = message; }
   function safeText(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function getImage(p) { return p.image_url || p.image || p.photo_url || p.image_path || ""; }
   function renderProducts() {
-    const host = $("product-list");
-    host.innerHTML = "";
-    if (!products.length) { setStatus("Belum ada produk yang dapat ditampilkan."); return; }
-    setStatus(`${products.length} produk tersedia`);
-    products.forEach((p, index) => {
-      const colors = Array.isArray(p.color_options) ? p.color_options : [];
-      const image = getImage(p);
-      const card = document.createElement("article");
-      card.className = "product-card";
-      const colorControl = colors.length
-        ? `<label for="color-${index}">Pilih warna</label><select id="color-${index}">${colors.map(c=>`<option value="${safeText(c)}">${safeText(c)}</option>`).join("")}</select>`
-        : "";
-      card.innerHTML = `${image ? `<img class="product-image" src="${safeText(image)}" alt="${safeText(p.name)}" loading="lazy">` : `<div class="image-placeholder">NOVAC</div>`}
-        <div class="product-info"><h3 class="product-name">${safeText(p.name || "Produk")}</h3>
+  const host = $("product-list");
+  host.innerHTML = "";
+
+  const filteredProducts = selectedCategory === "all"
+    ? products
+    : products.filter(p => String(p.category_id) === String(selectedCategory));
+
+  if (!filteredProducts.length) {
+    setStatus("Belum ada produk dalam kategori ini.");
+    return;
+  }
+
+  setStatus(`${filteredProducts.length} produk tersedia`);
+
+  filteredProducts.forEach((p, index) => {
+    const colors = Array.isArray(p.color_options) ? p.color_options : [];
+    const image = getImage(p);
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const colorControl = colors.length
+      ? `<label for="color-${index}">Pilih warna</label>
+         <select id="color-${index}">
+           ${colors.map(c => `<option value="${safeText(c)}">${safeText(c)}</option>`).join("")}
+         </select>`
+      : "";
+
+    card.innerHTML = `${image
+      ? `<img class="product-image" src="${safeText(image)}" alt="${safeText(p.name)}" loading="lazy">`
+      : `<div class="image-placeholder">NOVAC</div>`}
+      <div class="product-info">
+        <h3 class="product-name">${safeText(p.name || "Produk")}</h3>
         <p class="product-price">${rupiah(p.price)}</p>
-        <p class="stock">${Number(p.stock)>0 ? `Stok: ${Number(p.stock)}` : "Stok belum tersedia"}</p>
-        ${colorControl}<button class="add-button" type="button" ${Number(p.stock)===0?"disabled":""}>Tambah ke keranjang</button></div>`;
-      card.querySelector("button").addEventListener("click", () => {
-        const color = colors.length ? card.querySelector("select").value : "";
-        addToCart(p, color);
-      });
-      host.appendChild(card);
+        <p class="stock">${Number(p.stock) > 0 ? `Stok: ${Number(p.stock)}` : "Stok belum tersedia"}</p>
+        ${colorControl}
+        <button class="add-button" type="button" ${Number(p.stock) === 0 ? "disabled" : ""}>
+          Tambah ke keranjang
+        </button>
+      </div>`;
+
+    card.querySelector("button").addEventListener("click", () => {
+      const color = colors.length ? card.querySelector("select").value : "";
+      addToCart(p, color);
     });
+
+    host.appendChild(card);
+  });
+  }
+  async function loadCategories() {
+  if (!supabase) return;
+
+  const { data, error } = await supabase
+    .from("categories")
+    .select("*")
+    .order("name");
+
+  if (error) {
+    console.error("Gagal memuat kategori:", error.message);
+    return;
+  }
+
+  categories = data || [];
+
+  const host = $("category-filter");
+  host.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className = "category-btn active";
+  allButton.dataset.category = "all";
+  allButton.textContent = "Semua";
+  allButton.type = "button";
+  host.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category-btn";
+    button.dataset.category = category.id;
+    button.textContent = category.name;
+    button.type = "button";
+    host.appendChild(button);
+  });
+
+  host.querySelectorAll(".category-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category;
+
+      host.querySelectorAll(".category-btn").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      renderProducts();
+    });
+  });
   }
   async function loadProducts() {
     if (!supabase) { setStatus("Konfigurasi Supabase belum diisi. Isi config.js terlebih dahulu."); return; }
@@ -87,7 +159,8 @@
     if (window.supabase && cfg.supabaseUrl && cfg.supabaseAnonKey &&
         !cfg.supabaseUrl.includes("TEMPEL_") && !cfg.supabaseAnonKey.includes("TEMPEL_")) {
       supabase = window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-      loadProducts();
+loadCategories();
+loadProducts();
     } else {
       setStatus("File siap. Hubungkan Supabase dengan mengisi URL dan anon/publishable key di config.js.");
     }
