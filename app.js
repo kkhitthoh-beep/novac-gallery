@@ -59,7 +59,7 @@ let selectedCategory = "all";
     host.appendChild(card);
   });
   }
-  async function loadCategories() {
+ 
   
 async function loadCategories() {
   if (!supabase) return;
