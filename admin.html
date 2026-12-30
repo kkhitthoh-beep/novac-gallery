@@ -650,29 +650,42 @@ async function tampilkanDashboard() {
 
   await tampilkanDashboard();
 });
+
 async function loadKategori() {
   const pilihan = document.getElementById("kategoriProduk");
 
+  if (!pilihan) {
+    console.error("Elemen kategoriProduk tidak ditemukan");
+    return;
+  }
+
+  pilihan.innerHTML = '<option value="">Memuat kategori...</option>';
+
   const { data, error } = await db
     .from("categories")
-    .select("id, name")
+    .select("id, name, is_active, sort_order")
     .eq("is_active", true)
-    .order("sort_order");
+    .order("sort_order", { ascending: true });
 
   if (error) {
     pilihan.innerHTML = '<option value="">Gagal memuat kategori</option>';
-    alert("Gagal memuat kategori: " + error.message);
+    console.error("Gagal memuat kategori:", error.message);
     return;
   }
 
   pilihan.innerHTML = '<option value="">Pilih kategori</option>';
 
-  data.forEach(kategori => {
+  (data || []).forEach(kategori => {
     pilihan.innerHTML += `
-      <option value="${kategori.id}">${kategori.name}</option>
+      <option value="${kategori.id}">
+        ${kategori.name}
+      </option>
     `;
   });
- }
+
+  console.log("Kategori admin berhasil dimuat:", data);
+}
+
  async function loadProducts() {
   const list = document.getElementById("productList");
 
