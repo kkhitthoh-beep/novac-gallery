@@ -61,6 +61,7 @@ let selectedCategory = "all";
   }
  
   
+
 async function loadCategories() {
   if (!supabase) return;
 
@@ -75,46 +76,75 @@ async function loadCategories() {
     return;
   }
 
-  // Ambil seluruh kategori aktif dari Supabase
-  categories = data || [];
+  const allCategories = data || [];
+
+  // Kelompok kategori utama
+  const groups = [
+    {
+      name: "ATK",
+      keywords: ["atk", "alat tulis"]
+    },
+    {
+      name: "Fashion",
+      keywords: ["fashion", "kerudung", "hijab", "sarung"]
+    },
+    {
+      name: "Beauty",
+      keywords: ["beauty", "skincare", "make up", "makeup", "parfum", "minyak wangi"]
+    }
+  ];
+
+  // Gabungkan ID kategori berdasarkan kelompok
+  categories = groups
+    .map(group => ({
+      name: group.name,
+      ids: allCategories
+        .filter(category =>
+          group.keywords.includes(category.name.trim().toLowerCase())
+        )
+        .map(category => category.id)
+    }))
+    .filter(group => group.ids.length > 0);
 
   const host = $("category-filter");
   host.innerHTML = "";
 
-  // Tombol Semua
-  const allButton = document.createElement("button");
-  allButton.className = "category-btn active";
-  allButton.dataset.category = "all";
-  allButton.textContent = "Semua";
-  allButton.type = "button";
-  host.appendChild(allButton);
+  const buttons = [
+    { name: "Semua", value: "all" },
+    ...categories.map(group => ({
+      name: group.name,
+      value: group.ids.join(",")
+    }))
+  ];
 
-  // Tampilkan seluruh kategori secara otomatis
-  categories.forEach(category => {
+  buttons.forEach((item, index) => {
     const button = document.createElement("button");
 
     button.className = "category-btn";
-    button.dataset.category = category.id;
-    button.textContent = category.name;
+    if (index === 0) button.classList.add("active");
+
+    button.dataset.category = item.value;
+    button.textContent = item.name;
     button.type = "button";
 
     host.appendChild(button);
-  });
 
-  // Fungsi filter kategori
-  host.querySelectorAll(".category-btn").forEach(button => {
     button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category;
+      selectedCategory = item.value;
 
-      host.querySelectorAll(".category-btn").forEach(item => {
-        item.classList.remove("active");
+      host.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
       });
 
       button.classList.add("active");
       renderProducts();
     });
   });
+
+  selectedCategory = "all";
+  renderProducts();
 }
+
 
   async function loadProducts() {
     if (!supabase) { setStatus("Konfigurasi Supabase belum diisi. Isi config.js terlebih dahulu."); return; }
