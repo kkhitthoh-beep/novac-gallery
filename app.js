@@ -60,27 +60,28 @@ let selectedCategory = "all";
   });
   }
   async function loadCategories() {
+  
+async function loadCategories() {
   if (!supabase) return;
 
   const { data, error } = await supabase
     .from("categories")
-    .select("*")
-    .order("name");
+    .select("id, name, is_active")
+    .eq("is_active", true)
+    .order("name", { ascending: true });
 
   if (error) {
     console.error("Gagal memuat kategori:", error.message);
     return;
   }
 
-  const kategoriUtama = ["atk", "hijab", "skincare", "makeup", "parfum"];
-
-categories = (data || []).filter(category =>
-  kategoriUtama.includes(String(category.name || "").trim().toLowerCase())
-);
+  // Ambil seluruh kategori aktif dari Supabase
+  categories = data || [];
 
   const host = $("category-filter");
   host.innerHTML = "";
 
+  // Tombol Semua
   const allButton = document.createElement("button");
   allButton.className = "category-btn active";
   allButton.dataset.category = "all";
@@ -88,15 +89,19 @@ categories = (data || []).filter(category =>
   allButton.type = "button";
   host.appendChild(allButton);
 
+  // Tampilkan seluruh kategori secara otomatis
   categories.forEach(category => {
     const button = document.createElement("button");
+
     button.className = "category-btn";
     button.dataset.category = category.id;
     button.textContent = category.name;
     button.type = "button";
+
     host.appendChild(button);
   });
 
+  // Fungsi filter kategori
   host.querySelectorAll(".category-btn").forEach(button => {
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.category;
@@ -109,7 +114,8 @@ categories = (data || []).filter(category =>
       renderProducts();
     });
   });
-  }
+}
+
   async function loadProducts() {
     if (!supabase) { setStatus("Konfigurasi Supabase belum diisi. Isi config.js terlebih dahulu."); return; }
     setStatus("Memuat produk dari Supabase...");
